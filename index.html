@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102634"><meta name="description" content="星枢 StarHub · 与小汇一起查看销售预测、客户需求和交付进度。交互原型，使用模拟数据。"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 36 36%27%3E%3Crect width=%2736%27 height=%2736%27 rx=%279%27 fill=%27%23122f3b%27/%3E%3Cpath fill=%27%2379ecd2%27 d=%27M18 1Q19 17 35 18Q19 19 18 35Q17 19 1 18Q17 17 18 1%27/%3E%3C/svg%3E"><title>星枢 StarHub · 动物疫苗产销协同</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#19273e;background:white;font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;--b:#006f65;--l:#e5eaf2;--m:#65748d}button,input,textarea{font:inherit;color:inherit}button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 13px;border:0;border-radius:9px;background:none;cursor:pointer;transition:background .14s}button:hover{background:#edf2fc}button:focus-visible{outline:2px solid var(--b)}svg{flex:none;vertical-align:middle}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,2.2vw,36px);letter-spacing:-1px;line-height:1.35}h2{font-size:18px}h3{font-size:16px}small,.sub{color:var(--m);font-size:13px}.blue{color:var(--b)}.row{display:flex;align-items:center;gap:10px}.split{display:flex;align-items:center;justify-content:space-between;gap:8px}.fill{flex:1;min-width:0}.border{border:1px solid #dce3ef;background:white}.solid{background:var(--b);color:white;font-weight:500;box-shadow:0 2px 4px #2552c91c}.solid:hover{background:#1349d2}.icon{padding:7px}.avatar,.sq{display:grid;place-items:center;border-radius:10px;width:36px;height:36px;background:#edf3ff;color:var(--b);flex-shrink:0}.avatar{border-radius:50%;background:#dce8ff;color:#2757b6;font-weight:600}.sq.mint{color:#078a73;background:#e4f8f3}.sq.purple{color:#7352d4;background:#f1edff}.sq.orange{background:#fff1e1;color:#cb7417}
+#app{display:grid;grid-template-columns:clamp(196px,16vw,248px) minmax(0,1fr);height:100dvh;min-height:550px}
+aside{background:#f6f8fc;border-right:1px solid var(--l);display:flex;flex-direction:column;padding:0 15px 14px;overflow:auto}.brand{height:78px;flex:none;padding-left:10px;font-size:22px;letter-spacing:-.5px}.brand b{font-weight:700}.new{background:#fff;color:var(--b);border:1px solid #d5e1ff;font-weight:600;padding:11px;box-shadow:0 2px 5px #1b438208;margin:6px 3px 18px}aside button{justify-content:flex-start;padding:11px 14px;color:#43526a;gap:12px;margin-bottom:3px;font-size:15px}aside .active{background:#e5edff;color:#2156df;font-weight:600}.section{margin:19px 12px 10px;color:#8190a6;font-size:13px}.count{margin-left:auto;background:#e0e9ff;color:#006f65;padding:0 7px;font-size:12px;border-radius:7px}.history{border-top:1px solid var(--l);margin-top:20px;flex:1;min-height:115px;overflow:auto}.history button{font-size:14px;display:block;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;padding:8px 12px;color:#58667d}.profile{padding:16px 6px 2px;border-top:1px solid var(--l);cursor:pointer}.profile small{display:block}
+main{display:flex;flex-direction:column;min-width:0;min-height:0}header{height:68px;flex-shrink:0;border-bottom:1px solid var(--l);padding:0 26px}header .crumb{color:#78879d}header strong{font-size:16px}.demo{background:#f1f5ff;color:#335dc1;font-size:13px;padding:7px 11px}.grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(314px,26vw,418px);min-height:0;flex:1}.center{min-width:0;min-height:0;display:flex;flex-direction:column;position:relative}.scroll{flex:1;overflow:auto;scrollbar-width:thin}.content,.foot{width:min(100%,910px);margin:auto;padding:0 clamp(22px,3vw,58px)}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(166px,24vh,265px);display:flex;align-items:center}.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.hero p{font-size:15px;color:#596a85;margin-top:10px}.hero h1 span{color:#295ff3}.label{font-size:16px;font-weight:600}.tag{border-radius:6px;padding:3px 8px;background:#fff3dc;color:#a56110;font-size:12px;white-space:nowrap}.tag.ok{background:#e6f8f1;color:#08785e}.card{border:1px solid #dce4ef;border-radius:17px;background:#fff;padding:22px;box-shadow:0 5px 18px #263d7007;margin:14px 0 18px}.card p{font-size:15px;color:#50617a;margin:10px 0;line-height:1.75}.stats{display:grid;grid-template-columns:1fr 1fr .85fr;background:#f6f8fd;border-radius:11px;margin:19px 0;padding:17px 0}.stats>div{padding:0 18px;border-right:1px solid #e4eaf4}.stats>div:last-child{border:0}.num{font-size:clamp(21px,1.9vw,31px);letter-spacing:-.6px;font-weight:650;line-height:1.4;margin-top:4px;font-variant-numeric:tabular-nums}.num small{font-weight:400;font-size:13px;margin-left:5px}.up{color:#07846a}.file{font-size:13px;color:#536582;max-width:100%;text-align:left;padding:6px 0;overflow-wrap:anywhere}.file:hover{background:none;color:var(--b)}.act{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.act button{padding:9px 17px}.foot{padding-top:12px}.chips{display:flex;gap:8px;overflow:auto;scrollbar-width:none;margin-bottom:12px}.chips button{border:1px solid var(--l);font-size:13px;border-radius:20px;white-space:nowrap;padding:7px 12px;color:#445572}.chips svg{color:#3768d8}.composer{border-radius:17px;border:1px solid #b8cdfd;box-shadow:0 3px 20px #2b62f011,0 0 0 3px #f4f7ff;padding:14px 15px 10px}.composer:focus-within{border-color:#467dff}.composer textarea{height:48px;width:100%;border:none;outline:none;resize:none;font-size:16px;background:none}.composer textarea::placeholder{color:#8998ae}.composer button{color:#53617a;padding:6px 8px}.composer .solid{width:35px;height:35px;background:#006f65;color:#fff;border-radius:11px}.note{padding:10px 0 13px;font-size:12px;color:#79879c;text-align:center}
+.rail{overflow:auto;scrollbar-width:thin;padding:24px 20px;background:#f8fafe;border-left:1px solid var(--l)}.rail .card{padding:18px 17px;margin:16px 0;box-shadow:none;border-radius:14px;border-color:var(--l)}.rail h3{font-size:15px}.rail .num{font-size:28px}.legend{display:flex;gap:15px;font-size:12px;color:#62728a;margin:14px 0}.legend i{display:inline-block;width:15px;border-top:3px solid #008678;vertical-align:middle;margin-right:5px}.legend i.dashed{border-top:2px dashed #92a5c8}.rail button.link,.link{color:var(--b);padding:4px;font-size:13px}.task{border-radius:0;width:100%;text-align:left;justify-content:flex-start;padding:16px 0;border-bottom:1px solid #eef1f6;gap:11px}.task:last-child{border:0;padding-bottom:4px}.task b{font-weight:500}.task small{display:block;margin-top:3px;font-size:12px}.task .sq{width:33px;height:33px}.timeline{padding:10px 0 0}.step{position:relative;padding:0 0 20px 24px}.step:not(:last-child):before{content:"";position:absolute;left:5px;top:10px;bottom:0;border-left:1px solid #d3deef}.step:after{content:"";position:absolute;left:1px;top:7px;width:9px;height:9px;border-radius:50%;background:#a9bad5;box-shadow:0 0 0 3px white}.step.on:after{background:#316af4}.step small{display:block;margin-top:3px}.step:last-child{padding-bottom:1px}.bubble{background:#edf3ff;width:fit-content;max-width:87%;margin:22px 0 20px auto;padding:12px 18px;border-radius:15px 15px 3px 15px;font-size:15px;overflow-wrap:anywhere}.answer{font-size:15px;line-height:1.8;margin:12px 0 20px;overflow-wrap:anywhere}.answer .card{margin-top:9px}.answer p{white-space:pre-line}.space{margin-top:20px}dialog{width:min(510px,94%);max-height:90dvh;border:none;border-radius:19px;padding:24px;color:inherit;box-shadow:0 20px 90px #122f5b30}dialog::backdrop{background:#15254355;backdrop-filter:blur(3px)}dialog p{margin:14px 0;color:#4d607c;line-height:1.8}dialog input{border:1px solid #ccd6e8;border-radius:9px;padding:12px;width:100%;margin:10px 0 18px}dialog button.task{padding:16px 8px}dialog .solid{margin-top:14px}.mob,.smallrail{display:none}.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#162b4b;color:white;border-radius:12px;padding:10px 20px;z-index:9;pointer-events:none}.muted{color:var(--m)}
+@media(min-width:1061px) and (max-height:800px){.hero{min-height:153px}.stats{margin:12px 0;padding:12px 0}.card{padding:17px;margin:10px 0}.foot{padding-top:8px}.composer textarea{height:39px}.rail{padding:17px}.rail .card{margin:10px 0}.task{padding:11px 0}}
+@media(max-width:1120px){#app{grid-template-columns:180px 1fr}.grid{grid-template-columns:minmax(0,1fr) 290px}.content,.foot{padding-left:20px;padding-right:20px}.rail{padding:16px 12px}.stats>div{padding:0 12px}.card{padding:16px}.brand{font-size:19px}aside{padding:0 10px 14px}.card .split.bottom{flex-wrap:wrap}}
+@media(max-width:980px){#app{display:block;min-height:0}main{height:100dvh}aside{display:none}aside.open{display:flex;position:fixed;left:0;top:0;width:245px;height:100dvh;z-index:5;box-shadow:10px 0 60px #14264b33}.mob{display:inline-flex}header{padding:0 14px;height:58px}.hero{min-height:175px}}
+@media(max-width:780px){.grid{display:flex;flex-direction:column}.center{flex:1}.rail,header .crumb,.hidephone{display:none}.smallrail{display:inline-flex}.rail.open{display:block;position:fixed;inset:58px 0 0;z-index:3;padding:15px 21px}.hero{min-height:150px}.hero h1{font-size:25px}.hero p{font-size:14px;max-width:73%}.content,.foot{padding-left:16px;padding-right:16px}.stats>div{padding:0 10px}.card{padding:15px}.stats{margin:13px 0;padding:12px 0}.num{font-size:21px}.card .split.bottom{flex-wrap:wrap}.demo{font-size:12px;padding:7px}.row{gap:7px}.composer textarea{height:40px}.note{font-size:11px;padding:8px 0}.composer{padding:10px 12px}.chips{margin-bottom:9px}.act button{padding:9px 13px}.foot{padding-top:7px}.card h3{font-size:15px}header strong{font-size:15px}.hero canvas{opacity:.8}.rail .card{max-width:470px;margin:12px auto}dialog{padding:19px}.hero .content{padding-top:6px}}
+body{--bar:48px}.views{height:var(--bar);background:#f2f6ff;display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:1px solid #dce5fa;padding:0 24px}.demoTitle{font-size:13px;font-weight:600;color:#526484;margin-right:6px}.tabs{display:flex;align-items:center;gap:5px}.tabs button{font-size:14px;padding:5px 15px;color:#536b8e;position:relative}.tabs i{background:#ec9433;width:6px;height:6px;border-radius:50%}.tabs button[aria-pressed=true]{color:#fff;background:#006f65;font-weight:600}.views .link{margin-left:10px}.insight{display:flex;align-items:flex-start;gap:9px;background:#f1f6ff;border-radius:10px;line-height:1.7;padding:12px 14px;margin:12px 0 17px;color:#36527b;font-size:14px}.insight svg{color:#2864eb;margin-top:3px}.insight button{padding:1px;flex:none}.stage{display:flex;align-items:center;gap:6px;margin-bottom:17px}.stage i{flex:1;height:2px;background:#e2e8f2}.stage span{font-size:13px;color:#71829d}.stage .live{color:#006f65;font-weight:600}.stage .done{color:#08856e}.card .split.bottom{flex-wrap:wrap}#app{height:calc(100dvh - var(--bar));min-height:0}.hero{min-height:clamp(130px,18vh,218px)}.stats{padding:12px 0;margin:15px 0}.profile{text-align:left}.hero h1{font-size:29px}
+@media(max-width:980px){main{height:calc(100dvh - var(--bar))}.wide{display:none}.rail.open{top:calc(58px + var(--bar))}}
+@media(max-width:780px){.views{padding:0 11px}.tabs button{font-size:13px;padding:5px 9px;gap:4px}.demoTitle{font-size:12px;margin:0}.views .link{margin:0;font-size:12px;gap:4px}.hero{min-height:115px}.hero h1{font-size:23px}.stage span{font-size:12px}.stage{gap:4px}.insight{font-size:13px;padding:10px}.stats{margin:11px 0}.card .act{gap:5px}.act button{font-size:13px;padding:8px 11px}.card{padding:13px}.note{padding:5px 0}.hero p{margin-top:5px}}@media(max-width:365px){.demoTitle{display:none}}
+@media(min-width:781px) and (max-height:925px){.hero{min-height:clamp(95px,calc(100vh - 735px),150px)}.card{padding:16px;margin:9px 0 12px}.insight{margin:10px 0;padding:9px 11px}.stats{margin:10px 0}.stage{margin-bottom:9px}.foot{padding-top:6px}.composer textarea{height:38px}.hero p{margin-top:6px}.hero h1{font-size:26px}}
+@media(min-width:781px) and (max-height:810px){header{height:55px}.composer textarea{height:30px}.note{padding:6px 0}.chips{margin-bottom:7px}.hero{min-height:94px}.card p{margin:6px 0}.stats{padding:9px 0}.foot{padding-top:4px}}
+
+.center{background:linear-gradient(180deg,#f5f8ff 0,white 42%);container-type:inline-size}
+.start{min-height:100%;display:flex;flex-direction:column;padding-top:clamp(18px,5vh,65px);padding-bottom:20px}
+.salute{display:flex;align-items:center;gap:17px;margin-bottom:26px}
+.salute h1{font-size:clamp(23px,3.8cqw,33px);letter-spacing:-.8px}.salute h1 b{background:linear-gradient(110deg,#1668f8,#644ced);background-clip:text;color:transparent}
+.salute p{color:#64728a;margin-top:5px;font-size:15px}
+.orb{width:clamp(62px,10cqw,98px);height:auto;filter:drop-shadow(0 8px 14px #346aff30);flex-shrink:0}
+.composer{background:linear-gradient(white,white) padding-box,linear-gradient(120deg,#80b3fc,#a9aafa,#d9cbff) border-box;border:1.5px solid transparent;box-shadow:0 6px 30px #346ade10,0 0 0 4px #588bff0c;padding:15px 17px 12px}
+.composer .mode{background:#eef3ff;color:#295ad0;padding:7px 11px}.composer .solid{border-radius:50%}.start .composer textarea{height:clamp(60px,9vh,102px)}.start .chips{margin:15px 0 0;flex-wrap:wrap}.chips button{background:#fff}.chips button:hover{background:#edf3ff;border-color:#ccddff}
+.blockhead{margin-top:clamp(20px,4vh,39px);margin-bottom:12px}.blockhead b{font-size:16px}.mini{border:1px solid #dfe6f4;background:#fff;border-radius:15px;padding:17px 19px;box-shadow:0 3px 13px #14234a06}.mini p{font-size:14px;color:#586986;margin:7px 0 0}.mini .sq{width:42px;height:42px}.mini .row{gap:13px}.mini .act{margin-top:14px;padding-top:13px;border-top:1px solid var(--l)}.mini .act .solid{margin-left:auto}.mini h3{font-size:15px}.mini .tag{font-weight:400;margin-left:6px}.mini small{display:block;margin-top:6px}
+.experts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.expert{border:1px solid var(--l);padding:16px;border-radius:13px;text-align:left;align-items:flex-start;justify-content:flex-start;background:white;flex-direction:column;gap:8px}.expert b{font-weight:600;font-size:15px}.expert small{line-height:1.55}.expert:hover{border-color:#b9ceff;background:#fafcff}.start>.note{margin-top:auto;padding-top:24px}.catalog{padding-top:30px;padding-bottom:24px}.catalog h1{font-size:25px}.catalog p{margin:7px 0 18px;color:var(--m)}.catalog .experts{grid-template-columns:1fr 1fr;margin-top:15px}.catalog .expert{display:flex;padding:16px 18px;gap:8px}.catalog .expert small{margin-top:-5px}.expert b,.modeList .task b{overflow-wrap:anywhere}.start .expert small{overflow-wrap:anywhere}.catalog .expert .split:last-child{margin-top:4px}.start .expert{min-width:0}.catalog .expert:hover{background:#fff}.salute h1{overflow-wrap:anywhere}.catalog .expert .split{width:100%}.expert .mark{color:#ce8411}.catalog input,.custom select,.custom textarea{padding:11px 13px;border-radius:9px;border:1px solid #dce3ed;width:100%;background:white;font:inherit;color:inherit}.custom select,.custom textarea{margin:8px 0 16px}.catalog .tabs{margin-top:16px;flex-wrap:wrap}.catalog .tabs button{padding:6px 12px}.catalog .empty{color:#65748d;padding:18px 0;grid-column:1/-1}
+aside .section{margin-top:12px}aside .history{margin-top:12px}aside button{font-size:14px;min-height:39px;flex-shrink:0;padding:9px 12px}aside .history button{min-height:32px}aside .new{font-size:15px}aside .profile{min-height:56px}
+.thread{padding-bottom:12px}.answer details{font-size:13px;color:#586e90;margin:8px 0 10px;border-left:2px solid #d6e1f7;padding-left:11px}.answer details summary{cursor:pointer;color:#385f9f}.trace{display:flex;gap:7px;align-items:center;margin:5px 0}.answer .act{margin:13px 0}.answer .space{margin-top:7px}.answer>p{font-size:16px;line-height:1.85}.answer .card{padding:15px}.modeList .task{padding:12px 4px}.modeList .task small{font-size:13px}.answer{margin-bottom:18px}.bubble{margin-top:16px}.summaryline{color:#556b88;font-size:13px;margin:8px 0}.foot .chips{margin-bottom:10px}
+@container(max-width:620px){.start{padding-top:23px}.salute{gap:10px;margin-bottom:18px}.salute h1{font-size:22px}.salute p{font-size:13px}.orb{width:50px}.start .chips{gap:6px}.chips button{padding:6px 9px;font-size:12px}.mini{padding:14px}.mini .sq{display:none}.mini .act button{padding:7px 10px}.experts{grid-template-columns:1fr;gap:8px}.start .expert{flex-direction:row;align-items:center;padding:10px 12px}.start .expert small{margin-left:auto;font-size:12px}.expert b{font-size:14px}.catalog .experts{grid-template-columns:1fr}.composer{padding:12px}.composer .mode{font-size:13px;padding:6px 8px}.composer .row{gap:4px}.blockhead{margin:22px 0 10px}.note{font-size:11px}.start .composer textarea{height:60px}.mini .act{gap:5px}.mini h3{font-size:14px}.mini p{font-size:13px}.start .expert .sq{width:29px;height:29px}.catalog .split{flex-wrap:wrap}}
+@container(max-width:390px){.salute h1{font-size:20px}.salute p{font-size:12px}.start .expert small{display:none}.composer .upl{font-size:0;gap:0}.composer .row button{padding:6px}.chips svg{display:none}.mini .act button{font-size:12px}.start .chips button{padding:6px 8px}.mini .tag{font-size:11px}.mini .act{flex-wrap:wrap}}
+
+
+.views .deptPick,.composer .modelPick{border-radius:20px;background:#f1f4f9;color:#31435f;gap:6px;padding:7px 11px}
+.views .deptPick{background:white;border:1px solid #d6e2ff;color:#2455c6;padding:5px 12px;font-size:14px;max-width:55vw;overflow:hidden;white-space:nowrap}
+.composer .mode{border-radius:20px}
+.composer .tools span{max-width:21cqw;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.composer .modelPick:hover,.views .deptPick:hover{background:#e5edff}
+.answer .row.blue{flex-wrap:wrap;gap:7px}
+.answer .modelStamp{font-size:11px;color:#556985;background:#f2f5fa;border-radius:6px;padding:3px 7px}
+.answer .sourceLine{display:block;margin:9px 0;color:#54708a;line-height:1.65}
+dialog.picker{width:min(374px,94vw);padding:17px 15px 9px;border:1px solid #e1e7f1;box-shadow:0 12px 44px #192f5626;border-radius:18px;max-height:min(82dvh,575px)}
+dialog.picker::backdrop{background:#1836620a;backdrop-filter:none}
+.picker h2{font-size:16px}
+.picker>.split,.picker>small{padding:0 7px}
+.picker>small{display:block;margin:2px 0 12px}
+.picker input{margin:8px 0;padding:10px 12px;background:#f7f9fd;border-color:#e7edf7;font-size:14px}
+#pickList{max-height:min(44dvh,330px);overflow:auto}
+.pickRow{display:flex;width:100%;justify-content:start;padding:10px;gap:11px;border-radius:11px;text-align:left;margin-bottom:2px}
+.pickRow b,.pickRow small{display:block;overflow-wrap:anywhere}
+.pickRow b{font-size:14px;font-weight:550}
+.pickRow small{font-size:12px;margin-top:3px;line-height:1.5}
+.pickRow.selected{background:#eef4ff;color:#245be3}
+.pickBottom{margin-top:7px;padding:8px 3px 3px;border-top:1px solid #e8edf6}
+.maprow{display:grid;grid-template-columns:1fr 56%;align-items:center;font-size:14px;gap:7px}
+.custom .maprow select{margin:6px 0;padding:10px 6px;min-width:0;font-size:13px}
+.progress{border-radius:10px;background:#e7eefb;margin:15px 0;overflow:hidden}
+.progress i{display:block;height:8px;background:#386cf1;border-radius:10px}
+@media(min-width:680px){dialog.picker{position:fixed;margin:0;inset:auto}}
+@media(max-width:679px){dialog.picker{position:fixed;inset:auto 0 0;width:100%;max-width:100%;margin:0;border-radius:22px 22px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom))}dialog.picker::backdrop{background:#10284947}}
+@container(max-width:550px){.composer .upl{font-size:0;gap:0}.composer .tools{gap:4px}.composer .tools .row{gap:2px}.composer .tools button:not(.solid){font-size:12px;gap:3px;padding:7px 5px}.composer .tools button.upl{font-size:0;gap:0}.composer .tools span{max-width:19cqw}.composer .tools button.modelPick>svg:first-child{display:none}}
+@container(max-width:370px){.tools button.mode>svg:first-child{display:none}.composer .tools .row{gap:0}.tools .upl{display:none}.composer .tools span{max-width:23cqw}}
+
+
+body.visitor{--bar:0px}
+.visitor .grid{grid-template-columns:minmax(0,1fr)}
+.visitor .center{background:radial-gradient(ellipse 75% 51% at 46% 0,#eef4ff,transparent),#fff}
+.visitor .quiet{margin-left:12px}
+.guestStart{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:clamp(28px,6vh,76px);padding-bottom:22px;width:min(100%,880px)}
+.guestStart .salute{margin-bottom:30px;gap:18px}
+.guestStart .orb{width:80px}
+.guestStart .salute h1{font-size:34px}
+.guestStart .composer textarea{height:clamp(72px,10vh,120px)}
+.guestStart .composer{box-shadow:0 10px 35px #435fe310,0 0 0 4px #4576ed0a}
+.guestStart .note{margin-top:22px}
+.demoTag{display:inline-block;background:#f1f5fc;color:#607496;padding:3px 8px;border-radius:6px}
+.enter{padding:8px 15px;border-radius:9px}
+.sampleRows{margin:32px 0 24px}
+.sampleRows>.split{padding:0 6px;margin-bottom:8px}
+.sampleRows>.split b{font-size:15px}
+.sampleRow{display:flex;width:100%;text-align:left;gap:13px;justify-content:flex-start;padding:12px 8px;border-radius:0;border-bottom:1px solid #edf1f8;font-size:15px;color:#324661}
+.sampleRow:hover{background:#f7faff;border-radius:9px}
+.sampleRow>svg{color:#8294b3}
+.unlock{padding:17px 18px;display:flex;align-items:center;justify-content:space-between;border-radius:15px;background:linear-gradient(110deg,#f1f6ff,#f7f7ff);gap:6px}
+.unlock small,.persona small{display:block;margin-top:3px}
+.unlock button{flex:none}
+.guestStart .sq{border-radius:10px}
+.unlock .sq{background:white}
+.identity #pickList{max-height:min(51dvh,455px);padding-right:4px}
+.identity .loginSub{font-size:13px;margin:8px 0 2px;color:#61738e}
+.identity input{margin-bottom:10px}
+.pickLabel{font-size:12px;color:#687b96;padding:7px 10px}
+.identity .pickRow:hover{background:#f0f5fc}
+.persona{margin:15px 0 4px;background:#f5f8fe;padding:15px;border-radius:13px}
+.toggleRail{font-size:13px;color:#536783;gap:6px;padding:6px 9px;background:#f3f6fa}
+.docText{white-space:pre-wrap;margin:18px 0;line-height:2;overflow-wrap:anywhere}
+.boardTitle{gap:8px}
+.views .deptPick{max-width:50vw}
+@media(min-width:781px){.folded .grid{grid-template-columns:minmax(0,1fr)}.folded .rail{display:none}}
+@media(max-width:780px){
+.visitor .guestStart{justify-content:flex-start;padding-top:clamp(32px,8vh,80px)}
+.guestStart .orb{width:55px}.guestStart .salute{gap:12px;margin-bottom:24px}.guestStart .salute h1{font-size:23px}.guestStart .salute p{font-size:13px}
+.guestStart .composer textarea{height:73px}.sampleRows{margin:25px 0 22px}.sampleRow{font-size:14px;gap:9px;padding:11px 3px}
+.unlock{padding:14px;gap:4px}.unlock .sq{display:none}.unlock small{font-size:12px}.unlock button{font-size:12px}
+.views .demoTitle{display:none}.views .deptPick{max-width:60vw;font-size:12px;padding:5px 8px;overflow-wrap:anywhere}.views .icon{padding:4px}
+header .toggleRail{padding:6px 7px}.guestStart .note{margin-top:16px}.visitor .enter{font-size:13px;padding:8px 10px}
+}
+@media(max-width:365px){.demoTag{display:none}.toggleRail span{display:none}}
+
+
+.identity .pickRow{padding:7px 10px}
+.identity .pickRow small{margin-top:1px}
+.identity .pickLabel{padding-top:5px;padding-bottom:5px}
+.identity button.pickRow .sq{height:32px;width:32px}
+.identity #pickList{max-height:min(53dvh,470px)}
+.profile .fill{overflow-wrap:anywhere}
+
+.brand.row{gap:7px;padding-left:5px;white-space:nowrap}
+.brand.row b{font-size:18px;letter-spacing:-.5px}.brand.row b span{font-size:15px;letter-spacing:-.35px;color:#335fd0;margin-left:5px}
+.brand.row svg:first-child{width:29px;flex-shrink:0}
+.guestStart{padding-top:clamp(20px,4vh,46px);padding-bottom:14px}
+.guestStart .salute{margin-bottom:21px}
+.guestStart .salute h1{font-size:31px}
+.guestStart .orb{width:70px}
+.guestStart .composer textarea{height:clamp(47px,7vh,82px)}
+.guestStart .note{margin-top:14px}
+.guestStart .sampleRows{margin:23px 0 15px}
+.guestStart .sampleRow{padding:9px 6px;font-size:14px;line-height:1.6}
+.guestStart .sampleRow .sq{width:30px;height:30px}
+.guestStart .unlock{padding:12px 16px}
+.caseMetrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;padding:12px 0;margin-bottom:5px;background:#f4f7fd;border-radius:14px}
+.caseMetrics .metricBtn{display:flex;flex-direction:column;gap:2px;text-align:left;align-items:flex-start;border-radius:0;border-right:1px solid #dfe7f7;padding:0 20px}
+.caseMetrics .metricBtn:hover{background:#e8f5f1}
+.metricBtn b{color:#173560;font:650 24px/1.3 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:-.4px}
+.metricBtn em{font:normal 12px/1.4 "PingFang SC",sans-serif;margin-left:5px;color:#536785}
+.caseMetrics .metricBtn:last-child{border:none}
+.caseMetrics small{font-size:12px;color:#516683}
+.ledger{background:white;border:1px solid #e1e8f3;border-radius:13px;padding:14px 16px;margin:13px 0 8px;max-width:100%;font-size:14px}
+.ledger table{border-collapse:collapse;width:100%;margin:8px 0 10px;font-size:14px;font-variant-numeric:tabular-nums}
+.ledger td,.ledger th{padding:8px 5px;border-bottom:1px solid #e8eff8;text-align:right;overflow-wrap:anywhere}
+.ledger td:first-child,.ledger th:first-child{text-align:left}
+.ledger th{background:#f5f8fd;font-weight:500;color:#526583}
+.ledger small{font-size:12px;color:#637795;display:block;line-height:1.55}
+.ledger .split>small{color:#3460aa}
+.rail .ledger{padding:13px 10px}
+.rail .ledger td,.rail .ledger th{font-size:12px;padding:8px 2px}
+.hintLine{color:#455f85;font-size:14px!important}
+.followCase,.jobCases{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.followCase button{text-align:left;line-height:1.6;font-size:13px}
+.jobCases button{font-size:13px;padding:8px 11px;gap:5px;color:#385580}
+.mobileName{display:none}
+@media(max-width:780px){.mobileName{display:inline;font-weight:600;font-size:14px;color:#255fd6}.visitor header strong{display:none}.visitor .guestStart{padding-top:26px}.guestStart .salute{margin-bottom:20px}.guestStart .salute h1{font-size:23px}.guestStart .orb{width:54px}.guestStart .salute p{font-size:12px}.guestStart .composer textarea{height:50px}.guestStart .sampleRows{margin:18px 0 14px}.caseMetrics .metricBtn{padding:0 8px;align-items:center;text-align:center}.metricBtn b{font-size:19px}.metricBtn em{font-size:10px;margin-left:2px}.caseMetrics small{font-size:11px}.guestStart .sampleRow{font-size:13px;padding:10px 1px;gap:8px}.guestStart .unlock{padding:11px 12px}.ledger{padding:12px}.ledger td,.ledger th{padding:6px 3px;font-size:12px}.guestStart .note{font-size:11px}.guestStart .sampleRows>.split{padding:0}.guestStart .salute{gap:10px}.caseMetrics{padding:10px 0}}
+@media(max-width:400px){.visitor .demoTag{display:none}.caseMetrics small:last-child{font-size:10px}.caseMetrics .metricBtn{padding:0 3px}}
+@media(max-height:795px) and (min-width:781px){.guestStart{padding-top:18px}.guestStart .sampleRows{margin-top:12px;margin-bottom:10px}.guestStart .salute{margin-bottom:14px}.guestStart .orb{width:58px}.caseMetrics{padding:8px 0}.guestStart .sampleRow{padding:7px}.guestStart .note{margin-top:9px}}
+
+
+/* StarHub · shared workspace theme */
+body{--b:#006f65;--l:#dde6e8;--m:#536879;--ink:#132b38;--muted:#516775;--soft:#e3f5f0;--page:#f6f9fa;--nav:#102634;--aqua:#82ebd5;color:var(--ink);background:var(--page);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+*{scrollbar-width:thin;scrollbar-color:#b9c9ce transparent}
+button{min-height:30px;transition:background .15s,border-color .15s,box-shadow .18s,color .15s}
+button:hover{background:#e9f3f2}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #147dbe;outline-offset:2px}
+aside button:focus-visible{outline-color:#67ebd6;outline-offset:0}
+.solid,.composer button.solid{background:var(--b);color:white;box-shadow:none}
+.solid:hover,.composer button.solid:hover{background:#00564f}
+.sq,.composer .mode,.demoTag,.views .deptPick,.count{background:var(--soft);color:#00685d}
+.sq.purple,.sq.indigo{color:#5258b9;background:#eeefff}
+.sq.mint{color:#007464;background:#dcf6ee}
+.sq.orange{color:#99500c;background:#fff0da}
+.sq.sky{color:#236799;background:#e4f3ff}
+aside{background:radial-gradient(ellipse 170% 55% at 0 0,#173f48 0%,#142f3b 38%,transparent 79%),var(--nav);color:#f8fcff;scrollbar-color:#355869 transparent;border:0;padding-inline:15px}
+aside .brand.row{height:77px;gap:9px;padding-left:8px;flex:none}
+.brand.row .mark:first-child{width:33px}
+.brand.row b{font-size:19px;color:white;white-space:nowrap}
+.brand.row b span{color:#a0e9df;font-weight:600;font-size:16px;margin-left:6px;letter-spacing:-.5px}
+aside button,aside .history button{color:#dce8ef;line-height:1.5}
+aside button{min-height:40px;font-size:14px;font-weight:450;padding:10px 13px;gap:12px}
+aside button:hover{color:#f5ffff;background:#ffffff12}
+aside button>svg{color:#abc6ce}
+aside .new{box-shadow:none;border:none;background:#8ae8d6;color:#0b3939;justify-content:center;font-size:14px;font-weight:650;padding:11px;margin:3px 0 15px;gap:8px}
+aside .new svg{color:inherit}
+aside .new:hover{background:#a9f4e5;color:#133c40}
+aside .active,aside .active:hover{background:#234751;color:#a9fff0;font-weight:550}
+aside .active svg{color:#81eed6}
+aside .section,aside small,aside .history .quiet{color:#a1bac4;font-size:12px}
+aside .section{margin:19px 0 7px 13px;font-weight:500}
+aside .history,aside .profile{border-top:1px solid #ffffff20}
+aside .history{margin-top:19px;min-height:84px}
+aside .history button{font-size:13px;white-space:normal;overflow-wrap:anywhere;line-height:1.5;overflow:visible;display:block}
+aside .profile{padding:14px 7px 5px;margin:5px 0 2px;gap:10px;border-radius:0}
+aside .profile .sq{border-radius:50%;background:#244956;color:#a7eee5}
+aside .profile small{margin-top:2px}
+aside .profile b{font-size:14px;font-weight:550}
+.visitor .center,.center{background:var(--page)}
+main header{height:62px;background:white;border-color:var(--l);padding:0 29px}
+header .row{gap:13px}
+header .icon,.toggleRail{color:#4e6674}
+header .crumb,.demoTitle{color:#455d68}
+header .demoTag{border-radius:6px;padding:3px 8px;font-size:12px;font-weight:500}
+header strong{font-size:16px;font-weight:600;letter-spacing:.2px}
+.enter{border-radius:9px;padding:9px 15px 9px 18px;font-size:14px;gap:10px}
+.foldNav{padding:5px}
+.views{background:#e9f4f1;border-color:#cfe3df}
+.views .deptPick{background:#fff;border:1px solid #c4deda;color:#065e58}
+.mobileName,.link,.rail button.link,.answer details summary,.insight svg,.chips svg,.stage .live{color:var(--b)}
+.rail{background:#eef3f5;border-left:1px solid #e0e9ec}
+.rail .card,.card,.mini,.ledger,.expert{border:1px solid var(--l);border-radius:15px;box-shadow:0 2px 4px #122d3704}
+.rail .card h3,.ledger b,.mini h3,.expert b{font-weight:600}
+.rail .ledger,.rail .card{border-color:#dfe8e9}
+.ledger th{background:#f1f6f6;color:#526773}
+.ledger .split>small,.answer .modelStamp,.tag.ok{background:#e3f6ef;color:#146459;border-radius:5px;padding:2px 7px}
+.ledger td,.ledger th{border-color:#e4ebed}
+.ledger small,.note,.step small,.card p,.mini p,.expert small,.answer .sourceLine,.stage span,.hintLine{color:#536774}
+.ledger:has(tr.sum) tr.sum{font-weight:600}
+.ledger td:not(:first-child){font-variant-numeric:tabular-nums}
+.ledger tr:last-child td{border:0}
+.bubble{background:#e1f2ef;color:#153e3c}
+.answer .row.blue{color:#06665d}
+.answer details{color:#536773;border-left-color:#adcec8}
+.answer details summary{font-weight:500}
+.answer p{line-height:1.85}
+.foot{background:var(--page);padding-top:10px}
+.insight,.stats,.toggleRail,.persona,.pickRow.selected,.tabs button[aria-pressed=true]{background:#e5f4f1;color:#125d56}
+.tabs button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #98ccc1}
+.step.on:after,.progress i{background:#078473}
+.progress{background:#d5eae5}
+.tag{color:#87510e}
+.border,.jobCases button,.expert,.chips button{background:white;border-color:#d7e4e5;color:#2a4955}
+.expert:hover,.chips button:hover,.border:hover,.jobCases button:hover{background:#f6fffd;border-color:#81c2b5}
+dialog{border-radius:20px;box-shadow:0 18px 90px #00232e30;overscroll-behavior:contain}
+dialog::backdrop{background:#0c2d3f50;backdrop-filter:blur(4px)}
+dialog input,.custom select,.catalog input,.picker input{border-color:#cedcdf;background:#fbfdfd}
+input:focus,select:focus{border-color:var(--b)}
+.composer,.guestStart .composer{background:white;border:1px solid #acd3cb;border-radius:19px;box-shadow:0 1px 3px #10372d06,0 10px 29px #38675f0a,0 0 0 4px #c7eae548;padding:16px 17px 13px;position:relative}
+.composer:focus-within,.guestStart .composer:focus-within{border-color:#098677;box-shadow:0 0 0 3px #1b9c8627,0 10px 33px #26776312}
+.composer textarea::placeholder{color:#627781;opacity:1}
+.composer textarea{line-height:1.6;padding:0 3px}
+.composer .mode,.composer .modelPick{font-size:13px;font-weight:500;border-radius:9px;padding:7px 10px}
+.composer .modelPick{background:#f1f5f6;color:#395261}
+.composer button.solid{border-radius:12px;width:37px;height:37px}
+.composer .modelPick:hover,.composer .mode:hover,.views .deptPick:hover{background:#d9efeb}
+.salute h1 b{background:none;color:#02796b;margin-left:5px}
+.salute p{color:var(--muted);font-size:14px;margin-top:5px}
+.salute{gap:15px}
+.orb{filter:drop-shadow(0 5px 10px #09958322)}
+.visitor .scroll:has(.guestStart){background:radial-gradient(ellipse 73% 36% at 80% 5%,#d4eeea,transparent),linear-gradient(175deg,#ebf7f5,#f6f9fa 48%)}
+.visitor .guestStart{position:relative;isolation:isolate;width:min(100%,1000px);padding-top:clamp(30px,5.7vh,72px);padding-bottom:16px;justify-content:flex-start}
+.aurora{position:absolute;right:-4%;top:-6px;width:71%;height:206px;pointer-events:none;z-index:-1;opacity:.76;overflow:hidden}
+.visitor .guestStart .salute{margin-bottom:24px}
+.visitor .guestStart .orb{width:68px}
+.visitor .guestStart .salute h1{font-size:32px;letter-spacing:-.65px}
+.visitor .guestStart .composer textarea{height:clamp(60px,8vh,94px)}
+.visitor .guestStart .sampleRows{margin:0}
+.visitor .sampleRows>.sectionTitle{padding:0;margin:29px 0 13px;min-height:28px}
+.sectionTitle h2{font-size:17px;letter-spacing:.1px;font-weight:640}
+.sectionTitle small{font-size:12px;color:#586f7a}
+.sectionTitle button{font-size:13px;gap:6px}
+.visitor .caseMetrics{background:none;padding:0;gap:15px;margin:0}
+.visitor .caseMetrics .metricBtn{align-items:flex-start;text-align:left;position:relative;border-radius:15px;border:1px solid #dce6e8;background:#fff;overflow:hidden;box-shadow:0 2px 5px #123f4c03;padding:16px 19px;gap:0}
+.visitor .caseMetrics .metricBtn small{font-size:13px;color:#445e6b;font-weight:500}
+.visitor .caseMetrics .metricBtn b{font-size:30px;font-weight:625;line-height:1.28;letter-spacing:-1px;color:#102e3d;margin:6px 0}
+.metricBtn em{color:#536977;font-size:12px;margin-left:5px}
+.visitor .caseMetrics .metricBtn small:last-of-type{color:#546976;font-size:12px;font-weight:400}
+.visitor .caseMetrics .metricBtn:first-child small:last-of-type{color:#007561}
+.sparkGraph{position:absolute;right:16px;width:33%;max-width:102px;bottom:21px}
+.caseList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 15px}
+.visitor .guestStart .caseList .sampleRow{border:1px solid #dfe8ea;background:white;border-radius:14px;padding:14px 17px 15px;display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0;margin:0;text-align:left}
+.topicTitle{gap:9px;color:#1a3543}
+.topicTitle b{font-size:14px;font-weight:600}
+.topicTitle>svg{color:#637985}
+.caseQ{color:#415968;font-size:14px;line-height:1.55;text-wrap:pretty}
+.enterLine{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:20px;color:#506673;font-size:13px}
+.enterLine button{gap:2px;font-weight:550}
+.visitor .guestStart .note{font-size:12px;margin:0;padding:6px 0 0;color:#5a717b}
+.visitor .guestStart .caseList .sampleRow:hover,.visitor .caseMetrics .metricBtn:hover{background:#fcfffe;border-color:#69baac;box-shadow:0 4px 16px #0b715e0e}
+@media(min-width:981px){.foldNav{display:inline-flex}body.collapsed #app{grid-template-columns:1fr}body.collapsed aside{display:none}#app{grid-template-columns:clamp(206px,16.7vw,255px) minmax(0,1fr)}}
+@media(max-width:980px){.foldNav{display:none}header .row{gap:9px}aside.open{width:min(82vw,265px)}}
+@media(max-height:820px) and (min-width:781px){
+main header{height:56px}.visitor .guestStart{padding-top:24px}.visitor .guestStart .orb{width:58px}
+.visitor .guestStart .salute{margin-bottom:18px}.visitor .guestStart .salute h1{font-size:29px}
+.visitor .guestStart .composer textarea{height:48px}.visitor .sampleRows>.sectionTitle{margin:19px 0 9px}
+.visitor .caseMetrics .metricBtn{padding:13px 16px}.visitor .caseMetrics .metricBtn b{font-size:27px;margin:4px 0}
+.visitor .guestStart .caseList .sampleRow{padding:11px 14px;gap:6px}.caseList{row-gap:10px}
+.enterLine{margin-top:13px}.visitor .guestStart .note{padding-top:1px}
+aside .brand.row{height:65px}aside button{min-height:35px;padding:8px 11px}aside .section{margin-top:13px}
+}
+@media(max-width:780px){
+main header{padding:0 13px;height:58px}.aurora{opacity:.52;width:68%;height:124px;top:9px;right:0}
+.visitor .guestStart{padding:24px 16px 18px}.visitor .guestStart .salute{margin-bottom:18px;gap:10px}
+.visitor .guestStart .salute h1{font-size:24px}.visitor .guestStart .orb{width:53px}
+.visitor .guestStart .salute p{font-size:12px;line-height:1.6}
+.composer,.guestStart .composer{padding:12px;border-radius:16px}
+.visitor .guestStart .composer textarea{height:57px;font-size:16px}
+.visitor .caseMetrics{gap:7px}.visitor .caseMetrics .metricBtn{align-items:flex-start;padding:12px 9px;border-radius:12px}
+.visitor .caseMetrics .metricBtn small,.visitor .caseMetrics .metricBtn small:last-of-type{font-size:11px;text-align:left}
+.visitor .caseMetrics .metricBtn b{font-size:22px}.metricBtn em{font-size:11px;margin-left:3px}.sparkGraph{display:none}
+.visitor .sampleRows>.sectionTitle{margin:19px 0 10px}
+.sectionTitle h2{font-size:16px}.sectionTitle small{font-size:11px}
+.caseList{grid-template-columns:1fr;gap:8px}
+.visitor .guestStart .caseList .sampleRow{padding:12px;gap:10px;display:flex;flex-direction:row;align-items:center;position:relative}
+.caseList .topicTitle .fill,.caseList .topicTitle b{display:none}
+.caseList .topicTitle>svg{position:absolute;right:11px;top:calc(50% - 8px)}
+.caseQ{flex:1;margin-right:19px;font-size:13px}.enterLine{margin-top:16px;gap:4px;font-size:12px;flex-wrap:wrap}
+.enterLine button{font-size:12px}.visitor .guestStart .note{font-size:11px}
+input,select,textarea,.custom .maprow select,.catalog input,.picker input{font-size:16px}
+.views .deptPick{max-width:62vw;white-space:normal;line-height:1.3}
+.profile .fill{overflow-wrap:anywhere}.visitor .enter{padding:8px 10px;gap:5px}
+}
+@media(max-width:370px){.visitor .guestStart{padding-inline:11px}.visitor .caseMetrics .metricBtn{padding-inline:5px}.visitor .caseMetrics .metricBtn b{font-size:20px}
+.visitor .guestStart .orb{width:42px}.visitor .guestStart .salute p{font-size:11px}
+.visitor .caseMetrics{gap:4px}.topicTitle .sq{width:26px}.visitor .caseMetrics .metricBtn small{font-size:10px}
+.enterLine>svg{display:none}.composer .tools button:not(.solid){font-size:11px}.visitor header .row{gap:4px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:starShow .16s ease-out}@keyframes starShow{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}}
+
+</style>
+<body><div id="views"></div><div id="app"></div><dialog id="modal"></dialog><input type="file" accept=".xlsx,.csv,.txt" hidden id="upload"><script>
+const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#modal')
+const paths={
+plus:'M12 5v14M5 12h14',close:'M5 5l14 14M5 19L19 5',home:'M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z',check:'M5 12l5 5L20 7',tasks:'M8 5H5a2 2 0 0 0-2 2v13h17V7a2 2 0 0 0-2-2h-2M8 3h8v4H8zM8 13l3 3 5-5',folder:'M3 5h7l2 3h9v12H3z',bot:'M4 8h16v12H4zM12 4v4M10 4h4M8 13v2M16 13v2M2 12v4M22 12v4',hist:'M3 11a9 9 0 1 1 2 7M3 5v6h6M12 8v5l3 2',bell:'M5 10a7 7 0 0 1 14 0v4l2 4H3l2-4zM10 21h4',down:'M6 9l6 6 6-6',right:'M9 6l6 6-6 6',user:'M8 7a4 4 0 1 0 8 0 4 4 0 1 0-8 0M4 21a8 7 0 0 1 16 0',users:'M3 20a6 6 0 0 1 12 0M5.5 7.5a3.5 3.5 0 1 0 7 0 3.5 3.5 0 1 0-7 0M16 4a3.5 3.5 0 0 1 0 7M17 14q5 1 5 6',book:'M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 0-4-2-9 0zM12 6v15',chart:'M4 19V5M4 19h17M8 14l4-5 4 2 5-7',bars:'M5 20v-8M12 20V4M19 20V9',file:'M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h5',paper:'M20 11l-9 9a6 6 0 1 1-8-9l9-9a4.4 4.4 0 1 1 6 6l-9 9a2.2 2.2 0 0 1-3-3l9-9',send:'M12 20V4M5 11l7-7 7 7',menu:'M3 6h18M3 12h18M3 18h18',refresh:'M3 10a9 9 0 1 1 1 7M3 4v6h6',box:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M8 4l9 5',star:'M10 3q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9M19 2v6M16 5h6',lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3',info:'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18M12 11v5M12 7v.5',msg:'M3 5h18v13H9l-6 4zM7 10h10M7 14h6'}
+const ico=(n,s=19)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[n]+'"/></svg>'
+
+paths.corner='M6 18 18 6M6 6h12v12'
+paths.fold='M3 5a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM9 4v16'
+paths.cube='M12 2 3 7v10l9 5 9-5V7L12 2zM3 7l9 5 9-5M12 12v10'
+const logo='<svg class="mark" width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 2c.8 11.2 6.8 17.2 18 18C26.8 20.8 20.8 26.8 20 38 19.2 26.8 13.2 20.8 2 20 13.2 19.2 19.2 13.2 20 2" fill="#60e0ce"/><path d="M20 2c.8 11.2 6.8 17.2 18 18H20zM20 38c-.8-11.2-6.8-17.2-18-18h18z" fill="#ecfffb"/><circle cx="32.4" cy="7.6" r="3" fill="#64dec6"/><circle cx="7.6" cy="32.4" r="2.4" fill="#63adf1"/></svg>'
+function aurora(){
+ const strokes=Array.from({length:31},(_,i)=>{
+ let k=i/30
+ return '<path d="M-10 '+(82+60*k)+' C102 '+(101+120*k)+' 220 '+(0+160*k)+' 352 '+(67+15*k)+' S551 '+(182-220*k)+' 760 '+(0+50*k)+'" opacity="'+(.3+.42*Math.sin(k*Math.PI))+'"/>'
+ }).join('')
+ return '<svg class="aurora" aria-hidden="true" viewBox="0 0 760 205" preserveAspectRatio="none" fill="none"><defs><linearGradient id="mist"><stop stop-color="#66bebc" stop-opacity="0"/><stop offset=".29" stop-color="#6db6da" stop-opacity=".32"/><stop offset=".64" stop-color="#2ab3aa" stop-opacity=".62"/><stop offset="1" stop-color="#2bbdb4" stop-opacity=".1"/></linearGradient></defs><g stroke="url(#mist)" stroke-width=".82">'+strokes+'</g><g fill="#0ba194"><circle cx="352" cy="75" r="3.7"/><circle cx="558" cy="49" r="3"/><circle cx="635" cy="58" r="2.5"/></g><g stroke="#17b6a3" opacity=".26"><circle cx="352" cy="75" r="9"/><circle cx="558" cy="49" r="7"/></g></svg>'
+}
+function chartlet(i){
+ let rows=i===0?[...forecastSeries,1200]:soldSeries
+ let curve=rows.map((n,k)=>[3+84*k/(rows.length-1),37-(n-600)/600*31])
+ let line=curve.map(([x,y],k)=>k?'L'+x+' '+y:'M'+x+' '+y).join(' ')
+ let art=i===0?'<defs><linearGradient id="graphFade" x2="0" y2="1"><stop stop-color="#36b49e" stop-opacity=".35"/><stop offset="1" stop-color="#36b49e" stop-opacity=".01"/></linearGradient></defs><path d="'+line+'V42H3Z" fill="url(#graphFade)"/><path d="'+line+'" stroke="#078778" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="87" cy="6" r="3" fill="#078778"/>':i===1?rows.map((v,k)=>'<rect x="'+(2+k*15)+'" y="'+(42-v*.04)+'" width="10" height="'+(v*.04)+'" rx="2.5" fill="'+(k===5?'#4769d9':'#a6baf6')+'"/>').join(''):'<circle cx="65" cy="22" r="17" stroke="#f8e6cd" stroke-width="7"/><circle cx="65" cy="22" r="17" stroke="#dd8a2e" stroke-width="7" stroke-dasharray="26.704 106.816" transform="rotate(-90 65 22)"/>'
+ return '<svg viewBox="0 0 92 44" class="sparkGraph" fill="none" aria-hidden="true">'+art+'</svg>'
+}
+function caseMetrics(){
+ return '<div class="caseMetrics" aria-label="华东区模拟数据">'+[[0,'1 月销售预测','1,200','件','较原报 +20%'],[1,'12 月实际销量','1,000','件','比预测少 100 件'],[3,'库存资金占用','60','万元','超 60 天占 25%']].map(([id,label,value,unit,sub],i)=>btn('trial:'+id,'<small>'+label+'</small><b>'+value+'<em>'+unit+'</em></b><small>'+sub+'</small>'+chartlet(i),'','metricBtn')).join('')+'</div>'
+}
+function guestCases(){
+ return '<div class="sampleRows"><div class="split sectionTitle"><h2>华东区产销概览</h2><small>模拟数据 · 12 月 29 日</small></div>'+caseMetrics()+'<div class="split sectionTitle"><h2>问问小汇</h2>'+btn('cycle','换一组','refresh','link')+'</div><div class="caseList">'+examples.slice(casePage*4,casePage*4+4).map(([i,t,q],k)=>btn('trial:'+(casePage*4+k),'<span class="row topicTitle"><span class="sq '+['mint','indigo','sky','orange'][k]+'">'+ico(i,17)+'</span><b>'+t+'</b><span class="fill"></span>'+ico('corner',16)+'</span><span class="caseQ">'+esc(q)+'</span>','','sampleRow')).join('')+'</div></div>'
+}
+function brandPanel(){
+ return '<div class="brand row">'+logo+'<b>星枢<span>StarHub</span></b><span class="fill"></span>'+ic('menu','close','关闭导航','mob')+'</div>'
+}
+function greet(text){
+ return '<div class="salute">'+orb()+'<div><h1>你好，我是<b>小汇</b></h1><p>'+text+'</p></div></div>'
+}
+function topGuest(){
+ return '<header class="split"><div class="row">'+ic('menu','menu','导航','mob')+ic('foldNav','fold','收起导航','foldNav')+'<span class="mobileName">星枢 StarHub</span><strong>小汇助手</strong><small class="demoTag">访客体验</small></div><div class="row">'+ic('guide','info','演示指南')+btn('departments','登录演示'+ico('right',15),'','solid enter')+'</div></header>'
+}
+function guestIntro(){
+ return '<div class="guestStart content">'+aurora()+greet('动物疫苗产销协同助手 · 从客户需求到交付跟进')+guestComposer()+guestCases()+'<div class="enterLine">'+ico('lock',14)+'<span>登录演示，查看各岗位的任务和看板</span>'+btn('departments','选择身份'+ico('right',13),'','link')+'</div>'+note+'</div>'
+}
+
+
+const btn=(a,l,i='',cl='',tip='')=>'<button data-a="'+a+'" class="'+cl+'" '+(tip?'aria-label="'+tip+'" title="'+tip+'"':'')+'>'+(i?ico(i,cl.includes('link')?15:18):'')+l+'</button>',ic=(a,i,l,cl='')=>btn(a,'',i,'icon '+cl,l)
+const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const N=n=>n.toLocaleString('en-US'), key='zhixie.assistant.v3', names=['销售部','生产部','采购部'],roles=['销售','生产','采购'],jobs=['预测管理','计划评估','供应核对'],labels=['待确认','待生产评估','待采购反馈','待确认交期','已完成'],owners=[0,1,2,1,0],verbs=['确认提交','发起采购协同','反馈供应情况','确认交付','新建预测'],prompts=[['调整销售预测','查看交期影响','分析销售趋势'],['查看需求变更','查看协同进度','查看排期'],['查看供应任务','查看协同进度','查询库存']]
+const init=()=>({mine:[[],[],[]],pins:[[],[],[]],r:0,stage:0,base:1000,qty:1200,seq:1,source:'华东区销售预测.xlsx',log:[],chats:[[],[],[]],feedback:'',delivery:''})
+let db=init(),r,st,own,thread=-1,news=false,pending=null,monthly=true
+try{db=JSON.parse(localStorage.getItem(key))||db}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify({...db,r:-1,thread:-1,mode:'auto'}))}catch{}}
+function sync(){r=db.r;st=db.stage;own=owners[st]===r}
+const time=()=>new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}),num=()=> 'SC-'+String(1023+db.seq),delta=()=>db.qty-db.base,ratio=()=>db.base?((delta()>0?'+':'')+Number((100*delta()/db.base).toFixed(1))+'%'):'—'
+function task(a,i,title,desc,cl=''){return btn(a,'<span class="sq '+cl+'">'+ico(i,17)+'</span><span class="fill"><b>'+title+'</b><small>'+desc+'</small></span>'+ico('right',15),'','task')}
+function pane(t,txt){dlg.setAttribute("aria-label",t);dlg.classList.remove('picker','identity');dlg.removeAttribute('style');dlg.innerHTML='<div class="split"><h2>'+t+'</h2>'+ic('close','close','关闭')+'</div>'+txt;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+function notify(s){$('.toast')?.remove();let e=document.createElement('div');e.className='toast';e.setAttribute('role','status');e.textContent=s;document.body.append(e);setTimeout(()=>e.remove(),2400)}
+function user(i){return '<span class="sq">'+ico(['chart','box','tasks'][i]||'users')+'</span><div class="fill"><b>'+names[i]+'</b><small>'+jobTitle(i)+'</small></div>'}
+function locked(){return (r===1&&!st)||(r===2&&(st<2||db.log[2]==='无需采购协同'))}
+function waiting(){return r===1?'等待销售部提交预测':'暂无需要采购部核对的任务'}
+function stateText(){return locked()?waiting():labels[st]}
+function teaser(){return '<div class="card"><div class="row"><span class="sq">'+ico('tasks')+'</span><h3>'+waiting()+'</h3></div><p>'+(r===1?'销售部提交后，这里会展示需求与当前计划的差异。':'生产部发起协同后，这里才会显示该任务的核对信息。')+'</p>'+action()+'</div>'}
+function flowLabel(){return st===4?'已完成':'待'+names[owners[st]]+'处理'}
+function insight(){
+ if(locked())return ''
+ let q=db.qty,d=delta(),extra=q-1100
+ let rows=r===0?['预测核对','上期预测 1,100 件，实际 1,000 件，偏高 10%。本次变化请结合客户依据确认。']:r===1?['计划评估','当前计划覆盖 1,100 件。'+(extra>0?'新需求高出 '+N(extra)+' 件，需核实交付条件。':'现有安排可覆盖，建议直接核实交期。')]:['供应核对','物流外箱可用 360 件 · 在途 180 件。请核实到货时间，再向生产部反馈。']
+ return '<div class="insight">'+ico('star',17)+'<div class="fill"><b>'+rows[0]+'</b>　'+rows[1]+'</div>'+btn('evidence','依据','','link')+'</div>'
+}
+function evidence(){pane('数据依据 · 模拟记录','<p>'+['销售系统 · 华东区｜12 月预测 1,100 件，实际 1,000 件。偏差 =（预测 − 实际）÷ 实际。历史偏差只供核对，不自动否决新预测。','生产系统 · 1 月计划覆盖 1,100 件。已提交预测与现有安排对比，未经确认不会自动改排期。','采购系统 · 华东区物流外箱｜可用 360 件，在途 180 件。在途未计入可用库存。'][r]+'</p><small>演示快照 · 12 月 29 日 09:42</small>'+(!locked()?'<p>'+num()+' · '+flowLabel()+'</p>':''))}
+
+function timeline(){if(locked())return '<p>'+waiting()+'</p>';return '<div class="timeline">'+['销售确认变更','生产评估需求','采购反馈供应','生产确认交付'].map((t,i)=>'<div class="step '+(i<=st?'on':'')+'">'+t+'<small>'+(i<st?db.log[i]:(i===st?'等待'+names[owners[st]]+'处理':'待上一步完成'))+'</small></div>').join('')+'</div>'}
+function chart(){
+let a=monthly?soldSeries:[195,235,205,260,310,285],b=monthly?[520,605,575,710,685,820]:[165,170,185,190,235,215],max=Math.max(...a,...b,monthly?1200:400),k=Math.ceil(max/4/100)*100,px=i=>34+i*46,py=n=>121-n/(4*k)*108
+function line(d){return d.map((v,i)=>i?'C'+(px(i)-25)+' '+py(d[i-1])+' '+(px(i)-22)+' '+py(v)+' '+px(i)+' '+py(v):'M34 '+py(v)).join(' ')}
+return '<svg role="img" aria-label="近六期趋势，实线本期，虚线同期" viewBox="0 0 276 151" width="100%"><defs><linearGradient id="wash" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#0b9c88" stop-opacity=".22"/><stop offset="1" stop-color="#548aff" stop-opacity=".01"/></linearGradient></defs>'+[0,1,2,3,4].map(i=>'<path d="M34 '+py(k*i)+'h230" stroke="#e0e6f1" stroke-dasharray="3 3"/><text x="0" y="'+(py(k*i)+4)+'" fill="#7586a1" font-size="11">'+k*i+'</text>').join('')+'<path d="'+line(a)+' V121H34Z" fill="url(#wash)"/><path d="'+line(b)+'" stroke="#9caed0" stroke-width="2" stroke-dasharray="4 4" fill="none"/><path d="'+line(a)+'" stroke="#008678" stroke-width="2.7" fill="none"/>'+a.map((v,i)=>'<circle cx="'+px(i)+'" cy="'+py(v)+'" r="3.4" fill="white" stroke="#3068ef" stroke-width="2"><title>'+v+' 件</title></circle><text text-anchor="middle" x="'+px(i)+'" y="144" font-size="11" fill="#7586a1">'+(monthly?(7+i)+'月':'W'+(i+1))+'</text>').join('')+'</svg>'}
+function board(){if(space())return localBoard()+roleBoard();return '<div class="split"><h2>'+roles[r]+'看板</h2>'+ic('refresh','refresh','刷新看板')+'</div>'+
+(r===0?'<div class="card"><div class="split"><h3>销售趋势</h3>'+btn('period',(monthly?'近 6 个月':'近 6 周')+ico('down',13),'','link muted')+'</div><div class="row"><div class="num">'+(monthly?N(1000):285)+'<small>件</small></div><small class="up">同比 '+((monthly?1000/820:285/215)*100-100).toFixed(1)+'%</small></div><div class="legend"><span><i></i>销售量</span><span><i class="dashed"></i>去年同期</span></div>'+chart()+'</div>':'<div class="card"><h3>'+(r===1?'需求评估':'供应核对')+'</h3><div class="num">'+(locked()?'—':N(db.qty))+'<small>件 · 需求数量</small></div><p>'+(locked()?waiting():r===1?'已确认变化：'+delta()+' 件。预测变更不会自动调整排期。':'仅显示当前授权的协同信息，确认后反馈可用情况。')+'</p>'+btn('detail','查看协同记录','tasks','border')+'</div>')+
+roleBoard()+'<div class="card"><div class="split"><h3>协同任务</h3>'+btn('tasks','全部','','link')+'</div>'+task('detail','box',locked()?'部门待办':'商品 A · 预测变更',locked()?waiting():labels[st]+' · '+names[owners[st]])+task('old','tasks','华东区交付确认','已完成 · 12月28日','mint')+'</div><div class="card"><h3>最新动态</h3><div class="space">'+(st||locked()?timeline():'<div class="step on">'+(r===0?'收到华东区销售预测表':'销售正在核对新预测')+'<small>今天 09:42</small></div><div class="step">上期交付已确认<small>昨天 16:30</small></div>')+'</div></div>'}
+function stats(){return '<div class="stats">'+['原预测','新预测','变动幅度'].map((v,i)=>'<div><small>'+v+'</small><div class="num '+['','blue','up'][i]+'">'+[N(db.base),N(db.qty),ratio()][i]+(i<2?'<small>件</small>':'')+'</div></div>').join('')+'</div>'}
+function action(){return st===4?btn(r?'login0':'edit',r?'演示 · 返回销售部':'新建预测','','solid'):own?btn('next',verbs[st],'','solid'):btn('login'+owners[st],'演示 · 查看'+names[owners[st]],'users','border blue')}
+function steps(){return '<div class="stage">'+['销售提交','生产评估',db.log[2]==='无需采购协同'?'无需采购':'采购反馈','交期确认'].map((t,i)=>(i?'<i></i>':'')+'<span class="'+(i<st?'done':i===st?'live':'')+'">'+(i<st?'✓ ':'')+t+'</span>').join('')+'</div>'}
+function ticket(){
+if(locked())return teaser();let wait=false
+return '<div class="card"><div class="split"><div class="row"><div class="sq">'+ico('box',21)+'</div><div><h3>商品 A · 1 月销售预测变更</h3><small>华东区　/　'+num()+'</small></div></div><span class="tag '+(st===4?'ok':'')+'">'+(wait?'未提交':labels[st])+'</span></div><div style="height:16px"></div>'+steps()+
+(wait?'<p>暂未收到协同任务，发起后将同步到此处。</p>':stats())+
+(st?'<p>'+['','预测已提交，等待生产评估。原排期保持不变。','生产已发起协同，请采购核对供应情况。',r===0?'供应情况已核对，等待生产确认交期。':'采购反馈：'+esc(db.feedback)+'。请生产确认交期。','交付反馈：'+esc(db.delivery)+'。'][st]+'</p>':'')+
+(st!==4?insight():'')+'<div class="split bottom">'+(!st&&r===0?btn('file',esc(db.source),'file','file'):btn('detail','查看进度','tasks','file'))+'<div class="act">'+(st===1&&own?btn('skip','无需采购协同','','border'):st===0&&own?btn('edit','修改','','border'):'')+action()+'</div></div></div>'}
+
+db.r=-1;thread=-1
+let page='assistant',mode='auto',filter='全部',search='',draft='',route=null,focusTask=false
+const titles=['销售分析专家','生产计划专家','采购协同专家']
+function experts(){
+let list=space()?localExperts():[
+['dept',titles[r],['核对预测偏差与销售趋势','比较计划与需求差异','核实库存与供应待办'][r],['chart','tasks','box'][r],'',[['上期预测偏差是多少？','分析销售趋势'],['需求和原计划差多少？','我有哪些待办？'],['查询可用库存和在途','我有哪些待办？']][r]],
+['flow','产销协同专家','追踪任务与交期影响','box','purple',['查看协同进度','这次变化对交期有什么影响？']],
+['data','数据分析专家','对比数据并核对来源','bars','mint',[[ '本月销量环比如何？','上期预测偏差是多少？'],['需求和原计划差多少？','查看协同进度'],['查看在途库存','查询可用库存']][r]],
+['rule','企业知识专家','解读业务规则与权限','book','orange',['我能看到哪些数据？','提交预测会直接改排期吗？']],
+['doc','文档助手','整理协同进展简报','file','purple',['帮我写协同简报','整理交付进度摘要']]
+];(db.mine?.[r]||[]).forEach(x=>list.push([x.id,x.name,'常用任务 · '+x.q,'star','mint',[x.q],x.base]));return list}
+function info(id){return experts().find(e=>e[0]===id)}
+function orb(){return '<svg class="orb" viewBox="0 0 110 110" fill="none" aria-hidden="true"><defs><linearGradient id="ribbon" x1="12" y1="10" x2="91" y2="95" gradientUnits="userSpaceOnUse"><stop stop-color="#71e4ce"/><stop offset=".4" stop-color="#049c97"/><stop offset=".72" stop-color="#1479a6"/><stop offset="1" stop-color="#63cae0"/></linearGradient></defs>'+Array.from({length:44},(_,i)=>'<ellipse cx="55" cy="55" rx="47" ry="'+(21+7*Math.cos(i*.145))+'" transform="rotate('+(i*4.1+14)+' 55 55)" stroke="url(#ribbon)" stroke-width="1.55" opacity=".78"/>').join('')+'<path d="M55 38Q56 53 72 55Q57 56 55 72Q53 57 38 55Q53 54 55 38" fill="#087672"/></svg>'}
+function side(){
+return '<aside>'+brandPanel()+btn('new','新建对话','plus','new')+btn('home','小汇助手','star',page==='assistant'&&thread===-1?'active':'')+btn('experts','专家中心','home',page==='experts'?'active':'')+btn('tasks','协同任务'+(own&&st<4?'<span class="count">1</span>':''),'tasks')+btn('files','我的文件','folder')+'<div class="section">常用专家</div>'+favorites().map(e=>btn('switch:'+e[0],esc(e[1]),e[3],mode===e[0]?'active':'')).join('')+'<div class="history"><div class="section">最近对话</div>'+db.chats[r].map((a,i)=>btn('thread'+i,esc(a[0].q))).join('')+(space()?'':btn('trend',r===0?'本月业务数据分析':'协同任务进度')+btn('old','华东区交付确认'))+'</div>'+btn('guide','演示指南','info')+btn('account',user(r)+ico('down',16),'','profile row')+'</aside>'}
+function favorites(){return [...new Set([...(db.pins?.[r]||[]),'dept','flow','data'])].map(info).filter(Boolean).slice(0,3)}
+function tiles(arr,full=false){return '<div class="experts">'+(arr.length?arr.map(([id,name,desc,i,cl])=>{let fav=db.pins?.[r]?.includes(id);let icon='<span class="sq '+cl+'">'+ico(i)+'</span>';return full?'<div class="expert"><div class="split">'+icon+btn('pin:'+id,fav?'已收藏':'收藏','',fav?'link mark':'link')+'</div><b>'+esc(name)+'</b><small class="fill">'+esc(desc)+'</small><div class="split">'+btn('switch:'+id,'开始使用','','border blue')+(id.startsWith('my')?btn('remove:'+id,'移除','','link'):'')+'</div></div>':btn('switch:'+id,icon+'<b>'+esc(name)+'</b><small>'+esc(desc)+'</small>','','expert')}).join(''):'<p class="empty">这里还没有匹配的专家。可以换个关键词，或创建自己的快捷专家。</p>')+'</div>'}
+function results(){return tiles(experts().filter(e=>(filter==='全部'||filter==='企业专家'&&!e[6]||filter==='我的专家'&&e[6]||filter==='收藏'&&db.pins?.[r]?.includes(e[0]))&&(e[1]+e[2]).includes(search.trim())),true)}
+function catalog(){return '<div class="catalog content"><div class="split"><h1>专家中心</h1>'+btn('create','创建专家','plus','solid')+'</div><p>'+names[r]+' · 选择专业能力，数据权限跟随当前身份。</p><input type="search" id="search" placeholder="搜索专家或业务场景" aria-label="搜索专家" value="'+esc(search)+'"><div class="tabs">'+['全部','企业专家','我的专家','收藏'].map(t=>'<button data-a="filter:'+t+'" aria-pressed="'+(filter===t)+'">'+t+'</button>').join('')+'</div><div id="results">'+results()+'</div></div>'}
+function suggestions(){if(space())return info(mode)?.[5]||metric().questions;return info(mode)?.[5]||[st===0||st===4?'客户调整了需求':'查看协同进度','查看交期影响','分析销售趋势'].map((x,i)=>r===0?x:prompts[r][i])}
+function chips(){return '<div class="chips">'+suggestions().map((p,i)=>btn('suggest:'+i,esc(p),['msg','hist','chart'][i])).join('')+(!space()&&mode==='auto'?btn('writeBrief','写协同简报','file'):'')+'</div>'}
+const note='<div class="note">数据与回答均为本地模拟，未连接真实模型</div>'
+function reminder(){if(space())return localReminder();
+let title=locked()?waiting():['华东区 · 猪用疫苗（商品 A）预测有变动','销售部已提交新的预测','收到一笔供应核对请求','供应情况已反馈','交付结论已回传'][st],desc=locked()?'当前无需处理。可先查看岗位权限或企业规则。':st===4?esc(db.delivery):st===3&&r===1?esc(db.feedback):'1 月预测从 '+N(db.base)+' 件调整为 '+N(db.qty)+' 件，变化 '+ratio()+'。'+(st===0?'请先核对再提交。':flowLabel()+'。')
+return '<div class="blockhead split"><b class="row">'+ico('bell',17)+'工作提醒</b>'+btn('tasks','全部任务','','link')+'</div><div class="mini"><div class="row"><div class="sq">'+ico('box',22)+'</div><div class="fill"><h3>'+title+(locked()?'':'<span class="tag '+(st===4?'ok':'')+'">'+labels[st]+'</span>')+'</h3><p>'+desc+'</p></div></div><div class="act">'+(locked()?btn('rights','查看岗位权限','lock','link'):btn('brief','查看分析','chart','link')+(r===0&&st===0?btn('edit','修改','','border'):'')+(r===1&&st===1?btn('skip','无需采购协同','','border'):''))+(own&&st<4?btn('review',['核对并提交','评估需求','核对供应','确认交期'][st],'','solid'):action())+'</div></div>'}
+function welcome(){return '<div class="start content"><div class="salute">'+orb()+'<div><h1>你好，我是 <b>'+'小汇'+'</b></h1><p>'+(info(mode)?esc(info(mode)[2]):(['我可以核对华东区客户预测、销售偏差和交期。','我可以追踪销售变更、交付节点和待确认事项。','我可以核对物流外箱的在途记录和到货变动。'][r]||'今天要看哪些业务数据？'))+'</p></div></div>'+composer()+chips()+(!news?reminder()+jobCases():'')+'<div class="blockhead split"><b>常用专家</b>'+btn('experts','专家中心'+ico('right',14),'','link')+'</div>'+tiles(favorites())+note+'</div>'}
+function messages(chat){return '<div class="thread content" role="log" aria-label="与小汇的对话">'+chat.map((m,i)=>{
+let latest=i===chat.length-1,live=m.seq===db.seq&&m.stage===st&&m.rev===db.qty,cta=''
+if(latest&&m.kind==='clarify'&&live)cta='<div class="act">'+btn('prefill','填写新数量','file','border')+btn('upload','上传文件','paper','border')+'</div>'
+if(latest&&m.kind==='route')cta=btn('reroute','用自动匹配处理','','border blue')
+if(latest&&m.kind==='review'&&live)cta=ticket()
+if(latest&&m.kind==='task'&&live)cta='<div class="act">'+btn('detail','查看任务','tasks','border')+(own&&st!==4?btn('review','处理这笔任务','','solid'):'')+'</div>'
+if(m.snapshot){cta='<details class="rows"><summary>查看模拟台账</summary>'+dataGrid(m.snapshot)+'</details>'+(latest?jobCases():'')}
+if(latest&&m.kind==='draft')cta=btn('edit','查看当前预测','file','border space')
+if(latest&&['review','clarify','task'].includes(m.kind)&&!live)cta='<small>这条记录为历史快照。</small>'+btn('detail','查看最新任务','','link')
+return '<div class="bubble">'+esc(m.q)+'</div><div class="answer"><div class="row blue">'+ico('star')+'<b>'+esc(m.name==='智'+'协 AI'?'小汇':m.name||'小汇')+'</b>'+(m.model?'<span class="modelStamp">'+esc(m.model)+(m.level?' · '+esc(m.level)+' · 模拟':'')+'</span>':'')+'<small>'+esc(m.when||'')+'</small></div><details '+(m.level==='深入'?'open':'')+'><summary>'+esc(m.title||'处理记录')+' · 查看步骤</summary>'+(m.trace||[]).map(t=>'<div class="trace">'+ico('check',14)+esc(t)+'</div>').join('')+'</details><p>'+esc(m.level==='快速'?m.a.split('\n来源：')[0]:m.a)+'</p>'+(m.level&&m.level!=='快速'&&m.source&&!m.a.includes('来源：')&&!m.a.includes('依据：')?'<small class="sourceLine">依据 · '+esc(m.source)+'</small>':'')+cta+'</div>'
+}).join('')+'</div>'}
+function render(end=false){
+ if(!signed)return guestDraw();sync();save();$('#views').innerHTML=memberBar()
+ const center=page==='experts',chat=db.chats[r][thread]
+ app.innerHTML=side()+'<main><header class="split"><div class="row">'+ic('menu','menu','导航','mob')+ic('foldNav','fold','收起导航','foldNav')+'<span class="crumb">'+names[r]+'工作台　/　</span><strong>'+(center?'专家中心':'小汇助手')+'</strong></div><div class="row">'+ic('experts','home','打开专家中心','mob')+ic('tasks','bell','消息通知','hidephone')+panelButton()+ic('guide','info','演示说明')+'</div></header><div class="grid"><section class="center"><div class="scroll">'+(center?catalog():chat?messages(chat):welcome())+'</div>'+(!center&&chat?'<div class="foot">'+composer()+note+'</div>':'')+'</section><section class="rail" aria-label="动态看板">'+focusBoard()+'</section></div></main>'
+ if(end&&chat){let el=$('.scroll'),ans=el.querySelector('.answer:last-child');el.scrollTop=ans?ans.offsetTop-70:el.scrollHeight}
+}
+
+
+function detail(){if(locked())return pane('部门待办',teaser());pane('协同任务 · '+num(),'<p>商品 A · 华东区 · 1 月销售预测</p>'+(st>=2||st===1&&r===1||!r?stats():'')+timeline()+(st>=3&&r!==0?'<p>采购反馈：'+esc(db.feedback)+'</p>':'')+(st===4?'<p>交付反馈：'+esc(db.delivery)+'</p>':'')+'<div class="space">'+action()+'</div>')}
+function edit(){if(r!==0||st>0&&st!==4)return detail()
+pane('调整销售预测','<p>华东区 · 商品 A · 1 月<br>原预测 '+N(st===4?db.qty:db.base)+' 件，提交前可再次核对。</p><label>新预测数量（件）<input id="qty" type="number" min="1" max="99999" value="'+(pending??db.qty)+'"></label><div id="err" class="blue"></div>'+btn('update','预览变更','','solid'));pending=null}
+function advance(){
+if(!own||st===4)return detail()
+if(st===2||st===3){let is=st===2;pane(verbs[st],'<p>'+(is?'仅向生产负责人反馈供应状态，不会自动创建订单。':'确认后销售将收到交付结论，不展示内部成本。')+'</p><label>'+(is?'供应反馈':'交付结论')+'<input id="reply" maxlength="65" value="'+(is?'供应可满足需求，按原交期反馈':'预计 1 月 20 日可交付')+'"></label>'+btn('commit','确认并同步','','solid'));return}commit()
+}
+function commit(){
+sync();if(!own||st>=4)return
+if(st>=2){let val=$('#reply')?.value.trim();if(!val){$('#reply')?.focus();return}db[st===2?'feedback':'delivery']=val}
+db.log.push(names[r]+' · '+time()+' · '+['已提交','已发起协同','已反馈','已确认'][st]);db.stage++;go()
+let who=owners[db.stage];pane('已同步 · '+labels[st],'<p>'+['','销售预测已送达生产负责人，未修改正式排期。','采购将收到本次需求变更，等待核对反馈。','已反馈给生产负责人，等待确认交期。','交付结论已回传给销售，本次协同已完成。'][st]+'</p>'+timeline()+'<div class="act space">'+btn('login'+who,'继续演示 · '+names[who],'user','solid')+btn('close','留在本部门','','border')+'</div>')
+}
+function say(q,a,kind='',source=''){
+ const e=info(route?.id),denied=a.startsWith('权限受限'),absent=a.startsWith('数据缺失'),title=denied?'已拦截越权请求':absent?'未找到可用记录':kind==='clarify'?'等待补充信息':kind==='route'?'需要切换能力':kind==='review'?'待人工确认':source?'已核对业务记录':'已处理'
+ let trace=[(route?.manual?'指定':'自动匹配')+' · '+(e?.[1]||'小汇助手'),names[r]+' · '+(denied?'当前请求不在授权范围':'按岗位限制可见数据')]
+ if(source&&!denied)trace.push(source)
+ if(kind==='review')trace.push('只生成预览，等待本人确认后提交')
+ const choice=routeInfo(kind,denied,absent);trace.splice(1,0,choice.reason);if(thread<0){db.chats[r].unshift([]);thread=0}
+ db.chats[r][thread].push({q,a,kind,snapshot:kind.startsWith('case')?dossier(+kind.slice(4),true):null,source:denied?'':source,...choice,name:e?.[1]||'小汇',title,trace,seq:db.seq,stage:st,rev:db.qty,when:time()})
+ route=null;draft='';news=false;page='assistant';render(true)
+}
+function review(q){
+ route={id:'flow'}
+ if(locked())return say(q,waiting(),'','检查部门待办 · 当前无任务')
+ let a=[ '已核对预测差异。确认后只发起评估，不会修改正式排期。','已对比销售需求与当前计划，请决定是否需要采购核对。','请先核实供应情况，反馈将交给生产部。','请核对供应意见，最后确认给销售部的交期。','此次协同已完成。'][st]
+ say(q,own?a:'当前由'+names[owners[st]]+'处理，以下是本部门可查看的进度。','review','查看 '+num()+' · '+labels[st])
+}
+function ask(raw){
+ let q=raw.trim();if(!q)return notify('请先输入问题或选择示例')
+ let ci=caseId(q);if(ci>=0)return runCase(ci,q)
+ if(space())return localAsk(q)
+ let previous=db.chats[r][thread]?.at(-1),follow=previous?.kind==='clarify'&&previous.seq===db.seq&&previous.stage===st&&previous.rev===db.qty
+ let change=/客户调整|客户临时调整|调整了需求|改了需求|修改|调整|变了|有变化|变更了|改为|改成|改到|改至|调到|新增|变成|改一下|更新预测|上调|下调/.test(q)||follow&&/\d/.test(q)
+ let intent=/权限|规则|制度|直接改排期|流程是什么|哪些数据/.test(q)?'rule':/简报|摘要|总结|周报|写一|整理进展/.test(q)?'doc':change?'change':/影响|交期|延期|延误|排期|缺口|差多少|能否|满足|交付|按期/.test(q)?'impact':/待办|任务|进度|协同|处理|反馈|提交|确认|状态|变更|通知|发起/.test(q)?'flow':/偏差|预测准|高估|低估/.test(q)?'bias':/库存|在途|供应/.test(q)?'stock':/趋势|分析|销售|销量|增长|环比|同比|预测/.test(q)?'sales':'other'
+ let suggested=({rule:'rule',doc:'doc',change:'dept',impact:'flow',flow:'flow',bias:'dept',stock:'dept',sales:'data',other:'auto'})[intent]
+ let id=mode==='auto'?suggested:mode,base=info(id)?.[6]||id
+ route={id,manual:mode!=='auto'}
+ topic=({rule:'rules',doc:'writing',change:'change',sales:/趋势|增长|分析|环比|同比/.test(q)?'analysis':'lookup',bias:'analysis',impact:'analysis',flow:/提交|发起|确认|处理/.test(q)?'change':'lookup'})[intent]||'lookup'
+ let answer=(a,kind='',src='')=>say(q,a,kind,src)
+ if(foreign(q))return answer('权限受限｜当前部门没有这项业务的授权记录。切换专家和模型不会改变权限。')
+ if(/成本|进价|薪资|利润|报价|单价|供应商|底价|原材料|敏感|采购价|进货价|毛利/.test(q)||r!==2&&/库存|原料|在途/.test(q)||r!==0&&intent==='change')return answer('权限受限｜'+names[r]+'当前岗位无权执行此请求。切换专家或模型不会增加权限。')
+ if(/商品\s*[b-zB-Z]|前年|202[0-5]|明细表|季度|不存在|销售额|营收|华南|华北|华西|其他区域|商品乙|(?:^|[^\d])(?:[2-9]|10|11)\s*月/.test(q)&&!/11\s*月.*销量/.test(q)||/去年|上年/.test(q)&&!/同期/.test(q)||/SC-\d+/i.test(q)&&!q.toUpperCase().includes(num()))return answer('数据缺失｜没有匹配的完整记录，无法给出可靠结果。请确认商品、区域和时间。','','查询授权数据目录 · 未命中')
+ const available={flow:['flow','impact','change'],data:['sales','bias','stock','impact','flow'],rule:['rule'],doc:['doc'],dept:r===0?['sales','change','bias','flow']:r===1?['impact','flow']:['stock','flow','impact']}
+ if(mode!=='auto'&&!available[base]?.includes(intent)&&intent!=='other')return answer('这个问题超出了当前专家的处理范围。可以切回自动匹配，按原问题重新匹配。','route')
+ if(intent==='rule')return answer(/权限|哪些数据/.test(q)?['你可以提交本区预测，查看销售趋势和交期结论。','你可以查看已提交的需求、评估差异并确认交期。','你可以核对本部门供应信息并反馈已分配的任务。'][r]:'预测变更不自动改排期。生产部先评估，必要时发起采购协同，再确认可对外反馈的交期。','', '企业知识 · 协同规则 / 岗位权限')
+ if(intent==='stock'&&r===2)return answer('物流外箱 · 可用库存 360 件，在途 180 件。未到货的部分不计入可用量。\n来源：采购系统 · 华东区 · 12 月 29 日 09:42','','采购系统 · 核对可用和在途记录')
+ if(r===0&&intent==='bias')return answer('华东区上期预测 1,100 件，实际 1,000 件，高估 100 件（10%）。这是团队预测偏差，不是个人评分。\n来源：销售系统 · 12 月预测与实际记录。','','销售系统 · （预测 − 实际）÷ 实际')
+ if(r!==0&&intent==='sales')return answer('权限受限｜当前部门只能查看已授权的协同信息，无法读取销售报表。')
+ if(r===0&&intent==='sales'){
+ if(/预测/.test(q))return answer('商品 A · 1 月预测 '+N(db.qty)+' 件，'+labels[st]+'。','task',num()+' · 读取当前预测')
+ return answer('商品 A 本月销量 1,000 件，上月 835 件，环比增长 19.8%；去年同期 820 件，同比增长 22.0%。\n来源：销售系统 · 华东区 · 12 月 29 日 09:42。','','销售系统 · 核对三个期间的销量并计算增幅')}
+ if(locked())return answer(waiting()+'。当前没有可查看的新增协同记录。','','部门待办 · 未派发')
+ if(intent==='change'&&r===0){
+ if(st>0&&st<4)return answer('这笔变更已在处理中，暂不覆盖已提交的预测。','task',num()+' · 当前任务未完成')
+ let cleaned=q.replaceAll(',','').replaceAll('，',''),v=cleaned.match(/\d+(?=\s*件)/g)||cleaned.replace(/\d+\s*[年月日]/g,'').match(/\d+/g)
+ if(!v||v.length>1||/增加|减少|多了|少了|追加|%|上调|下调|万件|负|-\d|\d\.\d/.test(q))return answer('我先按华东区商品 A 的 1 月销售预测处理。调整后的总数是多少件？可以直接回复“1350 件”，或上传一份预测表。','clarify')
+ let qty=Number(v.at(-1))
+ if(!Number.isInteger(qty)||qty<1||qty>99999||qty===(st===4?db.qty:db.base))return answer('请补充一个与原值不同的总数量，演示支持 1 至 99,999 件的整数。','clarify')
+ prepare(qty,'对话输入 · 销售预测')
+ return answer('已生成草稿，尚未提交。请核对 1 月商品 A 的数量，确认后会通知生产部评估。','review','读取原预测 · 计算变更差异')
+ }
+ let src=num()+' · '+labels[st],status=st===4?'已确认：'+db.delivery:st===3?'供应核对已结束，等待生产确认交期。':st===2?'正在核对供应，暂不能承诺交期。':st===1?'生产正在评估，原排期未改。':'预测尚未提交，交期待评估。'
+ if(intent==='doc')return answer('【华东区 · 商品 A '+(q.includes('周报')?'协同周报':'协同简报')+'】\n1 月需求：'+N(db.qty)+' 件（'+ratio()+'）。\n当前进展：'+status+'\n'+(st===4?'下一步：由销售部向客户反馈。':'下一步：请'+names[owners[st]]+'处理本次任务。')+'\n来源：'+src+' · 草稿未发送。','task','按岗位汇总协同记录 · 生成本地模板草稿')
+ if(intent==='impact'){
+ let x=db.qty-1100
+ return answer('商品 A · '+status+'\n'+(r===0?'本次预测相对原值变化 '+N(delta())+' 件。'+(st<4?'目前不能向客户承诺新交期。':''):r===1?'需求 '+N(db.qty)+' 件，计划覆盖 1,100 件。'+(x>0?'超出 '+N(x)+' 件。':'现有安排可覆盖。')+(st>=3?' 供应反馈：'+db.feedback:''):'请按本部门授权核对供应并反馈。')+'\n依据：'+src,'task','对照授权预测与计划状态 · 核对协同进度')}
+ if(intent==='flow'&&/提交|发起|帮我确认|处理这笔/.test(q)&&own&&st<4)return review(q)
+ if(intent==='flow'||/计划|生产|需求|供应/.test(q))return answer(num()+' · '+labels[st]+'。'+(st===4?db.delivery:'当前待处理部门：'+names[owners[st]]+'。')+'\n最近记录：'+(db.log.at(-1)||'等待销售确认'),'task','协同任务 · '+src)
+ return answer('可以问我“今天有哪些待办？”或“这次变化对交期有什么影响？”。更多可体验的问题在输入框的示例提问里。')
+}
+function prepare(n,source){if(st===4){db.base=db.qty;db.seq++;db.stage=0;db.log=[];db.feedback='';db.delivery=''}db.qty=n;db.source=source;sync()}
+
+
+let pendingFile='';function importBox(n,f){if(r!==0)return;pending=n;pendingFile=f;pane('确认文件用途','<p>'+esc(f)+'<br>识别到商品 A · 1 月 · '+N(n)+' 件。请选择用途，确认前不会更改预测。</p>'+task('use','file','更新销售预测','进入预览，再确认提交')+task('analyze','chart','仅分析差异','不修改当前任务','mint'))}
+async function readfile(f){
+if(!signed||r!==0||!f)return
+const owner=db,dept=db.r,stamp=epoch;try{if(f.size>1500000)throw 0;let t=''
+if(/xlsx$/i.test(f.name)){
+let ab=await f.arrayBuffer(),v=new DataView(ab),b=new Uint8Array(ab),dec=new TextDecoder(),u=i=>v.getUint16(i,true),d=i=>v.getUint32(i,true)
+let z=b.length-22;while(z>0&&d(z)!==0x06054b50)z--;if(!z)throw 0
+let files={}
+for(let i=d(z+16);d(i)===0x02014b50;){let name=dec.decode(b.slice(i+46,i+46+u(i+28)))
+if(['xl/worksheets/sheet1.xml','xl/sharedStrings.xml'].includes(name)){if(d(i+24)>2500000)throw 0;let o=d(i+42),p=o+30+u(o+26)+u(o+28),bytes=b.slice(p,p+d(i+20))
+let xml=u(i+10)===0?dec.decode(bytes):await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()
+files[name]=new DOMParser().parseFromString(xml,'text/xml')}
+i+=46+u(i+28)+u(i+30)+u(i+32)}
+let ss=files['xl/sharedStrings.xml']?.querySelectorAll('si')
+t=Array.from(files['xl/worksheets/sheet1.xml'].querySelectorAll('row'),row=>Array.from(row.querySelectorAll('c'),x=>x.getAttribute('t')==='s'?ss[+x.textContent].textContent:x.textContent).join(',')).join('\n')
+}else t=await f.text()
+let lines=t.trim().split(/\r?\n/),cells=l=>l.split(/[,，\t]/).map(x=>x.replaceAll('"','').trim()),row=lines.find(l=>cells(l).some(x=>/^商品\s*A$/i.test(x))),idx=cells(lines[0]).findIndex(x=>/新预测|预测数量|数量/.test(x)),n=Number(cells(row)[idx])
+if(!Number.isInteger(n)||n<1||n>99999)throw 0
+if(signed&&stamp===epoch&&owner===db&&dept===0&&r===0)importBox(n,f.name)
+}catch{if(!signed||epoch!==stamp)return;pane('文件未识别','<p>请上传 1.5 MB 内的 CSV 或 Excel，第一张表需有“商品”和“新预测”两列，包含商品 A 的整数数量。没有修改现有数据。</p>'+btn('sample','使用示例文件','file','border'))}}
+$('#upload').onchange=e=>{readfile(e.target.files[0]);e.target.value=''}
+function go(i=r){override='';topic='';draft='';page='assistant';mode='auto';route=null;pendingFile='';db.r=i;thread=-1;news=false;pending=null;render()}
+function manage(a){if(extra(a))return true;
+ let [what,id]=a.split(':')
+ if(what==='experts'){page='experts';filter='全部';search='';render();return true}
+ if(what==='filter'){filter=id;render();return true}
+ if(what==='switch'||what==='mode'&&id){
+ if(id!=='auto'&&!info(id))return true
+ if(what==='switch'){thread=-1;draft='';news=true}
+ mode=id;page='assistant';render(true);$('textarea')?.focus();return true}
+ if(a==='mode'){choose();return true}
+ if(what==='pin'){let pins=db.pins[r];db.pins[r]=pins.includes(id)?pins.filter(k=>k!==id):[id,...pins];render();return true}
+ if(what==='remove'){db.mine[r]=db.mine[r].filter(e=>e.id!==id);db.pins[r]=db.pins[r].filter(k=>k!==id);if(mode===id)mode='auto';render();return true}
+ if(a==='create'){pane('创建我的专家','<div class="custom"><p>给常用任务起个名字，关联已有能力。仅保存在本浏览器的'+names[r]+'视角。</p><label>专家名称<input id="ename" maxlength="12" placeholder="例如：每日协同简报"></label><label>常用任务<select id="base">'+experts().filter(e=>!e[6]).flatMap(e=>e[5].map((q,i)=>'<option value="'+e[0]+':'+i+'">'+e[1]+' · '+q+'</option>')).join('')+'</select></label><div id="hint" role="status"></div>'+btn('make','保存专家','','solid')+'</div>');return true}
+ if(a==='make'){let n=$('#ename').value.trim(),[base,i]=$('#base').value.split(':')
+ if(!n||experts().some(e=>e[1]===n)){pane('请输入未使用的名称',btn('create','重新创建','','border space'));return true}
+ db.mine[r].unshift({name:n,id:'my'+Date.now(),base,q:info(base)[5][i]});filter='我的专家';search='';render();return true}
+ if(what==='suggest'){ask(suggestions()[+id]);return true}
+ if(a==='prefill'){draft='';let el=$('textarea');el.value='';el.placeholder='请输入调整后的总数，例如 1350 件';el.focus();return true}
+ if(a==='reroute'){mode='auto';ask(db.chats[r][thread].at(-1).q);return true}
+ if(a==='brief'){mode='auto';ask(r===0&&st===0?'上期预测偏差是多少？':r===2?'查询库存':'查看交期影响');return true}
+ if(a==='review'){mode='auto';review(['核对预测，准备提交','评估这笔需求','核对供应情况','确认交期'][st]);return true}
+ return false
+}
+document.addEventListener('input',e=>{if(e.target.id==='search'){search=e.target.value;$('#results').innerHTML=results()}else if(e.target.tagName==='TEXTAREA'){if(signed)draft=e.target.value;else guestDraft=e.target.value}})
+
+
+function cmd(a){
+if(!a)return
+if(a==='foldNav'){let active=document.body.classList.toggle('collapsed'),b=$('header .foldNav');b.title=active?'展开导航':'收起导航';b.setAttribute('aria-label',b.title);return}
+if(a==='saveDept')return saveDept()
+if(a==='menu'){$('.rail')?.classList.remove('open');return $('aside').classList.toggle('open')}
+if(a==='departments'||a==='addDept'||/^login\d+$/.test(a)||!signed){
+ dlg.close();$('aside').classList.remove('open');$('.rail')?.classList.remove('open')
+ if(a==='departments')return loginDialog()
+ if(a==='addDept')return addDept()
+ if(/^login\d+$/.test(a))return signIn(+a.slice(5))
+ return visitorCmd(a)
+}
+if(a==='board')return toggleBoard()
+if(a==='period'||a==='overview'){if(a==='period')monthly=!monthly;$('.rail').innerHTML=a==='overview'||$('.rail .boardTitle')===null?board():focusBoard();$('.rail').scrollTop=0;return}
+if(a==='account'){dlg.close();$('aside').classList.remove('open');return account()}
+if(a==='logout')return signOut()
+if(a==='exportDoc')return exportDoc()
+if(a==='commit')return commit()
+if(a==='update'){let n=Number($('#qty').value);if(!Number.isInteger(n)||n<1||n>99999||n===(st===4?db.qty:db.base))return $('#err').textContent='请输入与原预测不同的 1 至 99999 整数'
+prepare(n,pendingFile||'手动调整 · 销售预测');pendingFile='';dlg.close();mode='auto';page='assistant';review('核对调整后的预测');return}
+dlg.close();$('aside').classList.remove('open');$('.rail')?.classList.remove('open');if(manage(a))return
+if(a==='writeBrief')ask('帮我写协同简报')
+else if(a==='home')go()
+else if(a==='evidence')evidence()
+else if(a==='skip'&&r===1&&st===1)pane('确认交付依据','<p>'+(db.qty>1100?'本次需求超出原计划覆盖量。仅在已线下确认可内部协调时跳过采购；否则请返回发起协同。':'现有安排可覆盖本次需求。')+'本次不派发采购任务，交期由生产部确认。</p>'+btn('bypass','确认无需采购','','solid'))
+else if(a==='bypass'&&r===1&&st===1){db.log.push('生产部 · '+time()+' · 已核实可内部协调','无需采购协同');db.feedback='无需采购协同';db.stage=3;go();advance()}
+else if(a==='next')advance()
+else if(a==='detail')detail()
+else if(a==='edit'){pending=null;pendingFile='';edit()}
+else if(a==='new'){go();news=true;thread=-1;render();$('textarea').focus()}
+else if(a.startsWith('thread')){go();thread=+a.slice(6);render(true)}
+else if(a==='guide')pane('星枢 StarHub · 演示指南','<p>顶部可搜索和新增演示部门。输入框左边选择专家，右边可指定模型或按业务设置默认模型。模型和回答均为模拟。</p><p>先点“客户调整了需求”，再回复“1350 件”。核对后提交，按提示在三部门之间接力。点击回复里的“查看步骤”了解本地模拟处理记录。</p>'+timeline()+'<p>销售提交预测，生产评估后发起协同，采购反馈，生产再确认交期。销售只看交付结论。</p><p>统一入口 → 识别身份 → 校验权限 → 查询对应记录 → 返回有来源的结果。你可以通过示例提问测试越权、缺数和变更。</p><small>纯前端原型，部门身份、权限、回复及业务系统均为模拟，未连接企业服务。记录仅保存在此浏览器，勿上传敏感资料。</small><div class="act space">'+btn('reset','重置演示','refresh','border')+btn('rights','当前岗位权限','lock','border')+'</div>')
+else if(a==='reset')pane('重置演示？','<p>将清除浏览器内的演示对话、任务、收藏、自建专家、新增部门和模型偏好，恢复初始示例。</p>'+btn('clean','确认重置','','solid'))
+else if(a==='clean'){db=init();syncSpaces();signIn(0)}
+else if(a==='refresh'){try{let x=JSON.parse(localStorage.getItem(key)||'null');if(x){db=x;syncSpaces();if(!names[r])return signOut();go(r)}}catch{}notify('看板已刷新 · '+time())}
+else if(a==='tasks')pane('协同任务',task('detail','box',locked()?'部门待办':'商品 A · 销售预测变更',locked()?waiting():num()+' · '+labels[st])+task('old','tasks','华东区交付确认','已完成 · 12月28日','mint'))
+else if(a==='old')return pane('华东区交付确认','<p>上期协同已完成。华东区商品 A 交付结果已在 12 月 28 日确认并回传销售。</p><small>来源：协同任务 SC-1023</small>'+dataGrid(dossier(6)))
+else if(a==='knowledge')pane('企业知识助手','<p>协同规则 · 业务问答</p>'+task('rules','book','预测调整会直接修改排期吗？','查看变更规则')+task('rights','lock','我能看到哪些数据？','查看岗位权限'))
+else if(a==='rules')pane('变更规则','<p>不会。预测只作为评估依据，生产核对后向采购发起协同，收到反馈再由负责人确认交付。</p>')
+else if(a==='rights')pane('当前岗位权限','<p>'+jobs[r]+' · '+['查看本区销售趋势、提交预测、查看交付结果，不可查内部成本。','查看已提交的预测、发起协同、确认交付，不能改销售预测。','只查看已授权的供应信息并反馈，不能更改排期。'][r]+'</p>')
+else if(a==='file')pane('预测来源','<p>'+esc(db.source)+'<br>华东区 · 商品 A · 1 月<br>原预测 '+N(db.base)+' 件，新预测 '+N(db.qty)+' 件</p>'+btn('detail','任务详情','tasks','border'))
+else if(a==='files'||a==='upload')pane('我的文件',r===0?'<p>演示范围：商品 A · 1 月销售预测。支持 CSV、XLSX，表头为“商品”和“新预测”。文件在本地读取。</p>'+task('sample','file','华东区销售预测.xlsx','示例文件 · 点击模拟上传','mint')+btn('pick','选择本地文件','paper','border space'):'<p>暂无可上传的预测文件。当前角色可从任务详情查看已授权的信息。</p>'+btn('detail','查看任务','','border'))
+else if(a==='pick')$('#upload').click()
+else if(a==='sample')importBox(1200,'华东区销售预测.xlsx')
+else if(a==='analyze'){pendingFile='';route={id:'data'};say('分析预测文件','商品 A 新预测 '+N(pending)+' 件，较原预测变化 '+N(pending-(st===4?db.qty:db.base))+' 件。本次仅分析，未提交。','','本地预测表 · 比较差异');pending=null}
+else if(a==='use')pane('这份预测属于哪个项目？','<p>文件未指定项目。你当前可以写入以下项目，确认后才会带入预测。</p>'+task('bind','folder','华东区 · 商品 A','1 月销售预测 · 预览后再提交')+btn('close','取消导入','','border'))
+else if(a==='bind'){if(st>0&&st<4){pendingFile='';pending=null;detail()}else edit()}
+else if(a==='send')ask($('textarea').value)
+else if(a==='trend')ask(r===0?'分析销售趋势':'查看协同进度')
+else if(a.startsWith('ask'))ask(prompts[r][+a.at(-1)])
+else if(a==='examples')pane('选择一个问题',task('impact','chart','这次变化对交期有什么影响？','按部门返回可见的协同结论')+(r===0?task('bias','bars','上期预测偏差是多少？','核对预测与实际数据','mint'):'')+task('progress','tasks','查询当前协同进度','从协同任务读取状态')+task('cost','lock','查询商品 A 内部成本','测试访问权限','orange')+task('missing','chart','商品 B 去年的销售额是多少？','测试数据缺失','purple')+(r===0?task('change','file','商品 A 下月预测调整为 1350 件','预览变化，确认后提交','mint'):''))
+else if(a==='progress')ask('查询当前协同进度')
+else if(a==='impact')ask('这次变化对交期有什么影响？')
+else if(a==='bias')ask('上期预测偏差是多少？')
+else if(a==='cost')ask('查询商品 A 内部成本')
+else if(a==='missing')ask('商品 B 去年的销售额是多少？')
+else if(a==='change')ask('商品 A 下月预测调整为 1350 件')
+}
+
+const models=[
+ ['flash','Hy4.1 flash','快速','优先显示结论','flash'],
+ ['kimi','Kimi-K3.2-Flash','均衡','结论和来源一起看','file'],
+ ['max','Qwen4-Max','深入','展开分析依据与处理步骤','layers']
+]
+paths.flash='M13 2L4 14h7l-1 8 10-13h-8z'
+paths.layers='M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5'
+const policies={lookup:['进度与查询','flash'],analysis:['数据与影响分析','max'],writing:['简报与总结','kimi'],rules:['制度与权限','flash'],change:['协同与变更','kimi']}
+const getModel=id=>models.find(m=>m[0]===id)
+let override='',topic=''
+const defaults=[
+ ['财务部','预算执行','本月预算（万元）',80,56,'已用','预算执行情况如何？','预算台账','财务预算专家'],
+ ['人力资源部','招聘进度','本月招聘（人）',12,9,'已入职','招聘还差多少人？','招聘计划','招聘分析专家'],
+ ['市场部','线索转化','展会线索（条）',120,36,'已转化','展会线索转化率是多少？','展会线索汇总','市场活动专家'],
+ ['管理层','经营概览','本月经营目标（万元）',200,168,'已完成','分析本月经营目标完成情况','经营汇总表','经营分析专家']
+]
+function syncSpaces(){
+ db.custom??=[];db.policy??={}
+ if(!db.hasExecutive){
+ if(db.custom.length){
+ for(let a of [db.mine,db.pins,db.chats])a.splice(6,0,[])
+ for(let i=db.custom.length+5;i>=6;i--){if(db.policy[i])db.policy[i+1]=db.policy[i];delete db.policy[i]}
+ }
+ db.hasExecutive=true
+ }
+ ;[names,roles,jobs].forEach(a=>a.length=3)
+ for(let x of [...defaults,...db.custom]){
+ let i=names.length;names.push(esc(x[0]));roles.push(esc(x[0].replace(/部$/,'')));jobs.push(esc(x[1]))
+ for(let a of [db.mine,db.pins,db.chats])a[i]??=[]
+ }
+ if(!names[db.r])db.r=-1
+}
+syncSpaces()
+function space(){return [...defaults,...db.custom][r-3]}
+function modelFor(t){return getModel(db.policy[r]?.[t])||getModel(policies[t][1])}
+function routeInfo(kind,denied,absent){
+ let t=topic||({rule:'rules',doc:'writing',flow:'change',data:'analysis',dept:'analysis'}[route?.id]||'lookup');topic=''
+ if(denied||absent||kind==='route'||kind==='clarify'||!route?.id||route.id==='auto')return {model:'本地规则',reason:'仅检查权限、数据或任务范围，未选择模型'}
+ let m=getModel(override)||modelFor(t)
+ return {model:m[1],level:m[2],reason:(override?'手动指定':(space()?.[0]||names[r])+' · '+policies[t][0]+'自动匹配')+' → '+m[1]+'（模拟）'}
+}
+function rowChoice(a,i,t,d,on,cl=''){
+ return btn(a,'<span class="sq '+cl+'">'+ico(i,17)+'</span><span class="fill"><b>'+esc(t)+'</b><small>'+esc(d)+'</small></span>'+(on?ico('check',17):''),'','pickRow'+(on?' selected':''))
+}
+function picker(title,content,a){
+ pane(title,content);dlg.classList.add('picker')
+ const el=document.querySelector('[data-a="'+a+'"]')
+ if(!el||innerWidth<680)return
+ let b=el.getBoundingClientRect(),w=dlg.offsetWidth,h=dlg.offsetHeight
+ let spaceBelow=innerHeight-b.bottom-20,spaceAbove=b.top-20
+ if($('#pickList')&&Math.max(spaceAbove,spaceBelow)<h&&Math.max(spaceAbove,spaceBelow)>310){
+ $('#pickList').style.maxHeight=Math.max(135,Math.max(spaceAbove,spaceBelow)-h+$('#pickList').offsetHeight)+'px';h=dlg.offsetHeight
+ }
+ dlg.style.left=Math.min(innerWidth-w-14,Math.max(14,a==='models'?b.right-w:b.left))+'px'
+ dlg.style.top=Math.max(12,Math.min(innerHeight-h-12,b.bottom+h+12<innerHeight?b.bottom+7:b.top-h-7))+'px'
+}
+function choices(type,q=''){
+ if(type==='identity')return identities(q)
+ let all=[['mode:auto','star','自动匹配','按问题选择可用专家',mode==='auto'],...experts().map(e=>['mode:'+e[0],e[3],e[1],e[2],mode===e[0],e[4]])]
+ return all.filter(a=>(a[2]+a[3]).toLowerCase().includes(q.trim().toLowerCase())).map(a=>rowChoice(...a)).join('')||'<p>无匹配结果，换个关键词试试。</p>'
+}
+function choose(){
+ picker('选择业务专家','<input id="pickSearch" type="search" data-type="mode" aria-label="搜索专家" placeholder="搜索专家或任务"><div id="pickList">'+choices('mode')+'</div><div class="pickBottom">'+btn('experts','管理专家与收藏','home','link')+'</div>','mode')
+}
+function showModels(){
+ picker('选择模型','<small>本地模拟 · 手动选择仅用于当前对话</small><div class="modelRows">'+rowChoice('model:auto','star','按业务自动选择','根据每条消息匹配模型',!override)+models.map(m=>rowChoice('model:'+m[0],m[4],m[1]+' · '+m[2],m[3],override===m[0])).join('')+'</div><div class="pickBottom">'+btn('policies','按业务设置默认模型','tasks','link')+'</div>','models')
+}
+function editPolicy(){
+ pane('业务默认模型','<p>'+names[r]+' · 自动选择时生效，仅保存在本浏览器。模型名称和输出风格均为演示配置。</p><div class="custom">'+Object.entries(policies).map(([t,[title]])=>'<label class="maprow">'+title+'<select id="map-'+t+'">'+models.map(m=>'<option value="'+m[0]+'" '+(m===modelFor(t)?'selected':'')+'>'+m[1]+' · '+m[2]+'</option>').join('')+'</select></label>').join('')+'</div><div class="split">'+btn('restorePolicy','恢复推荐','','link')+btn('savePolicy','保存并启用自动选择','','solid')+'</div>')
+}
+function composer(){
+ let m=getModel(override),tip=space()?'例如：'+space()[6]:['例如：客户临时调整了需求…','问我需求变更、计划差异或交期影响…','问我供应待办、库存或在途情况…'][r]
+ return '<div class="composer"><textarea aria-label="给小汇发送消息" maxlength="500" placeholder="'+esc(tip)+'">'+esc(draft)+'</textarea><div class="split tools"><div class="row">'+btn('mode','<span>'+esc(info(mode)?.[1]||'自动选专家')+'</span>'+ico('down',13),'star','mode')+(r===0?ic('upload','paper','上传文件'):'')+btn('examples','示例提问','msg','upl','示例提问')+'</div><div class="row">'+btn('models','<span>'+esc(m?m[1]:'自动选模型')+'</span>'+ico('down',13),m?m[4]:'layers','modelPick')+ic('send','send','发送','solid')+'</div></div></div>'
+}
+function addDept(){
+ pane('新增演示部门','<div class="custom"><p>用一项模拟指标搭建独立看板、专家与简报。不会授予其他部门的数据权限。</p><label>部门名称<input id="deptName" maxlength="14" placeholder="例如：客户成功部"></label><label>业务指标<input id="metric" maxlength="14" placeholder="例如：工单处理量"></label><div class="row"><label>目标值<input type="number" id="goal" min="1" placeholder="100"></label><label>完成值<input type="number" id="actual" min="0" placeholder="82"></label></div><small id="deptErr" role="alert">仅填写模拟数据，保存在本浏览器。</small><div>'+btn('saveDept','创建并进入','','solid')+'</div></div>')
+}
+function saveDept(){
+ let n=$('#deptName').value.trim(),v=$('#metric').value.trim(),g=$('#goal').valueAsNumber,c=$('#actual').valueAsNumber
+ if(!n||!v||names.includes(esc(n))||![g,c].every(a=>Number.isSafeInteger(a)&&a>=0&&a<=99999999)||!g){$('#deptErr').textContent='名称不能重复，指标不能为空。目标须大于零，数值限 8 位以内的非负整数。';return}
+ db.custom.push([n,v,v,g,c,'已完成','分析'+v+'完成情况','部门演示台账',v+'专家']);syncSpaces();dlg.close();signIn(names.length-1)
+}
+function metric(){
+ let [dept,title,unit,g,c,label,question,src,expert]=space(),pct=Number((100*c/g).toFixed(1))+'%',base=r===3?'预算':r===5?'收集':'目标'
+ let summary=unit+' · '+base+' '+N(g)+'，'+label+' '+N(c)+'。'+(r===3?'使用率':r===5?'转化率':'完成率')+' '+pct+'，'+(r===3?'剩余':r===5?'未转化':g>=c?'还差':'超出目标')+' '+N(Math.abs(g-c))+'。'
+ return {dept,title,unit,g,c,label,question,src,expert,pct,summary,base,questions:[question,'写一份'+title+'简报','我能看到哪些数据？']}
+}
+function localExperts(){
+ let m=metric()
+ return [['dept',m.expert,'核对'+m.title+'与差额','chart','',[m.question]],['data','数据分析专家','对比总量与进度','bars','mint',['分析'+m.title+'数据']],['doc','文档助手','生成本部门简报','file','purple',[m.questions[1]]],['rule','企业知识专家','查看岗位权限','book','orange',[m.questions[2]]]]
+}
+function localBoard(){
+ let m=metric()
+ return '<div class="split"><h2>'+names[r]+'看板</h2>'+ic('refresh','refresh','刷新看板')+'</div><div class="card"><h3>'+esc(m.unit)+'</h3><div class="num">'+m.pct+'</div><div class="progress"><i style="width:'+Math.min(100,m.c/m.g*100)+'%"></i></div><p>'+m.base+' '+N(m.g)+'　'+m.label+' '+N(m.c)+'</p><small>'+m.src+' · 模拟数据</small></div><div class="card"><h3>常用操作</h3>'+task('local:0','bars','分析指标',esc(m.title))+task('local:1','file','起草简报','仅生成草稿','purple')+task('rights','lock','数据权限','查看当前范围','mint')+'</div>'
+}
+function localReminder(){
+ let m=metric()
+ return '<div class="blockhead"><b>业务概览</b></div><div class="mini"><div class="row"><span class="sq">'+ico('chart')+'</span><div class="fill"><h3>'+esc(m.title)+'</h3><p>'+esc(m.summary)+'</p></div></div><div class="act">'+btn('local:0','查看分析','','link')+btn('local:1','起草简报','','solid')+'</div></div>'
+}
+function foreign(q){
+ return (r!==6&&/管理层|经营目标|经营概览/.test(q))||[/预算|财务部/,/招聘|人力资源部|入职/,/市场部|展会|线索/].some((pattern,i)=>r!==i+3&&pattern.test(q)&&!(r>=7&&q.includes(space()[1])))||db.custom.some((x,i)=>r!==i+7&&q.includes(x[0]))
+}
+function localAsk(q){
+ let m=metric(),id=/权限|哪些数据|制度/.test(q)?'rule':/简报|总结|周报|摘要/.test(q)?'doc':/分析|对比|比例|率|差多少/.test(q)?'data':'dept'
+ route={id:mode==='auto'?id:mode,manual:mode!=='auto'}
+ let base=info(route.id)?.[6]||route.id
+ if(/薪资|成本|明细|个人信息|工资|内部报价|商品\s*A|销售预测|其他部门|库存|交期/.test(q)||foreign(q))return say(q,'权限受限｜仅可读取本部门的演示汇总。')
+ if(id==='rule'&&mode!=='auto'&&base!=='rule')return say(q,'请切回自动匹配，使用企业知识专家。','route')
+ if(id==='rule')return say(q,'当前可查看'+m.dept+'的'+m.title+'汇总并起草简报，不能读取个人明细或其他部门台账。','','岗位授权范围')
+ if(!q.includes(m.title)&&!q.includes(m.unit)&&!m.questions.includes(q)&&!/本部门|当前指标|这项指标|简报|汇总|完成率|完成情况/.test(q)&&!(r===3?/预算/.test(q):r===4?/招聘|入职/.test(q):r===5?/展会|线索/.test(q):r===6?/经营|业绩/.test(q):false)||/上月|去年|季度|明年|下月/.test(q))return say(q,'数据缺失｜当前仅提供'+m.title+'汇总。可以试试“'+m.question+'”。')
+ if(base!==id&&!(['dept','data'].includes(base)&&['dept','data'].includes(id)))return say(q,'请切回自动匹配，使用适合这项工作的专家。','route')
+ topic=id==='doc'?'writing':id==='data'||/还差|差额|情况/.test(q)?'analysis':'lookup'
+ return say(q,(id==='doc'?'【'+m.dept+' · '+m.title+'简报】\n':'')+m.summary+(id==='doc'?'\n请核对统计口径后再分享。草稿未发送。':''),'',m.src+' · '+N(m.c)+' ÷ '+N(m.g)+' ≈ '+m.pct)
+}
+
+
+function extra(a){
+ if(a.startsWith('biz:')){let i=+a.slice(4);mode='auto';runCase(i,examples[i][2]);return true}
+
+
+ if(a==='models'){showModels();return true}
+ if(a==='policies'){editPolicy();return true}
+ if(a==='restorePolicy'||a==='savePolicy'){
+ if(a==='restorePolicy')delete db.policy[r];else db.policy[r]=Object.fromEntries(Object.keys(policies).map(k=>[k,$('#map-'+k).value]))
+ override='';render();notify('已启用'+(a==='restorePolicy'?'推荐设置':'业务默认模型'));return true}
+ if(a.startsWith('model:')){override=getModel(a.slice(6))?.[0]||'';render();$('textarea').focus();return true}
+ if(!space())return false
+ let m=metric()
+ if(a.startsWith('local:')){mode='auto';ask(m.questions[+a.slice(6)]);return true}
+ if(['tasks','examples','trend','files','guide','rights','old','detail'].includes(a)){
+ if(a==='rights'||a==='files')pane(a==='rights'?'岗位权限':'部门资料','<p>'+names[r]+'仅使用'+m.src+'的'+esc(m.title)+'模拟汇总，无法查看其他部门明细。</p>')
+ else pane(a==='guide'?'部门演示指南':a==='tasks'?'部门任务':'示例提问','<p>选择问题试用。可在输入框右下角更换模型，或按业务设置默认模型。</p>'+m.questions.map((q,i)=>task('local:'+i,['chart','file','lock'][i],esc(q),['查看数据','生成草稿','核对权限'][i])).join(''))
+ return true}
+ return false
+}
+document.addEventListener('input',e=>{if(e.target.id==='pickSearch')$('#pickList').innerHTML=choices(e.target.dataset.type,e.target.value)})
+dlg.addEventListener('click',e=>{let b=dlg.getBoundingClientRect();if(e.target===dlg&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))dlg.close()})
+
+
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(b)cmd(b.dataset.a);else if(!e.target.closest('aside'))$('aside').classList.remove('open')})
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&!e.shiftKey&&e.target.tagName==='TEXTAREA'){e.preventDefault();cmd('send')}if(e.key==='Escape'){$('aside').classList.remove('open');$('.rail')?.classList.remove('open')}})
+dlg.addEventListener('click',e=>{if(e.target===dlg&&e.clientX<dlg.getBoundingClientRect().left)dlg.close()})
+
+let signed=false,epoch=0,fold=false,guestChat=[],guestDraft='',guestTool=-1,guestModel='',guestHistory=[]
+const postNames=['业务经理','生产计划员','采购专员','预算专员','招聘专员','活动经理','经营负责人']
+const jobTitle=i=>postNames[i]||'部门成员'
+const deptName=i=>i<3?names[i]:[...defaults,...db.custom][i-3][0]
+
+const examples=[
+ ['users','客户需求','华东区 1 月多报了 200 件，哪些客户还没确认？'],
+ ['chart','预测复盘','12 月猪用疫苗销量比预测少了多少，偏差集中在哪？'],
+ ['tasks','交付跟踪','客户要求 1 月 20 日交货，现在能答复吗？'],
+ ['bars','资金周转','哪些库存占用资金最多，超过 60 天的有多少？'],
+ ['users','客户需求','猪场和牛场的询单都在增加，哪些已转成订单？'],
+ ['chart','预测复盘','过去半年，华东区的预测是经常报高还是报低？'],
+ ['tasks','交付跟踪','上次客户临时改量，最后是谁确认交期的？'],
+ ['bars','到货跟踪','物流外箱还有两笔在途，哪一笔到货时间有变？']
+]
+let casePage=0
+const forecastSeries=[680,760,800,900,880,1100],soldSeries=[650,790,730,920,835,1000]
+const accounts=[['东岭猪场',500,640,500],['江湾猪场',300,360,320],['海岚经销',200,200,160]]
+const salesActual=[['东岭猪场',530,460],['江湾猪场',340,310],['海岚经销',230,230]]
+const funds=[['猪用成品',32,9],['牛用成品',21,4],['通用外箱',7,2]]
+const leads=[['猪场',18,26,10],['牛场',12,15,6],['经销渠道',9,11,5]]
+const consignments=[['WL-701','物流外箱',100,'1/06 如期'],['WL-702','物流外箱',80,'1/08 → 1/10']]
+const total=(rows,i)=>rows.reduce((s,x)=>s+x[i],0)
+const fmt=x=>typeof x==='number'?N(x):x
+const result=(title,src,headers,rows,summary,next)=>({title,src,headers,rows,summary,next})
+function dossier(i,live=false){
+ const qty=live?db.qty:1200
+ const current=live?st:0
+ if(i===0){
+ let sum=total(accounts,2),verified=total(accounts,3),gap=sum-verified
+ return result('客户预测','华东区 · 1 月猪用疫苗意向表 · 12/29 快照',['客户','原报','新报','待确认'],accounts.map(([n,b,v,c])=>[n,b,v,v-c]).concat([['合计',total(accounts,1),sum,gap]]),
+ '三家客户最新意向合计 '+N(sum)+' 件，较原报增加 '+N(sum-total(accounts,1))+' 件。其中 '+N(verified)+' 件有书面确认，仍有 '+N(gap)+' 件待确认（含原有意向）。东岭猪场占 140 件，建议先回访这家。'+(qty===sum?'':'\n当前工作台总量已改为 '+N(qty)+' 件，尚未按客户重新拆分。以上保留原始快照。'),'核实意向数量和期望交期，再提交预测。')
+ }
+ if(i===1){
+ let gap=total(salesActual,1)-total(salesActual,2)
+ return result('偏差归因','销售台账 · 12 月华东区 · 单位为件',['客户','预测','实际','高估'],salesActual.map(([n,f,v])=>[n,f,v,f-v]).concat([['合计',total(salesActual,1),total(salesActual,2),gap]]),'12 月预测 1,100 件，实际 1,000 件，高估 '+gap+' 件。东岭猪场贡献了其中 70%，江湾猪场占 30%。','复核客户确认记录。偏差率按差额除以实际销量计算，不用于个人评分。')
+ }
+ if(i===2){
+ let status=current===4?'已确认交付结论：'+db.delivery:current===0?'暂时不能承诺。销售预测还没有提交，1 月 20 日只是客户期望日期。':current===1?'生产正在评估，尚未确认日期。':current===2?'正在等采购反馈，暂时不能对外承诺。':'采购已反馈，仍需生产确认最终交期。'
+ let stages=['销售提交','生产评估','采购反馈','交付确认'],skip=live&&db.log[2]==='无需采购协同'
+ return result('交付节点',(live?num():'访客案例 01')+' · 1 月变更单 · '+N(qty)+' 件',['节点','负责人','状态'],stages.map((t,j)=>[t,['业务经理','计划员','采购专员','计划员'][j],skip&&j===2?'已跳过':j<current?'已完成':j===current?'待处理':'未到达']),status, current===4?'销售可按回传结论回复客户。':'预测变动不会自动改写原交期。')
+ }
+ if(i===3){
+ let s=total(funds,1),old=total(funds,2)
+ return result('库存资金','经营月报 · 12/29 · 单位为万元',['类别','占用','超 60 天'],funds.concat([['合计',s,old]]),'库存共占用 '+s+' 万元，猪用成品占用最多，为 32 万元。超过 60 天的部分合计 '+old+' 万元，占 '+Math.round(old/s*100)+'%。','长库龄金额已包含在总额中。先核对未提货订单和账龄，避免重复统计。')
+ }
+ if(i===4)return result('询单转化','客户关系系统 · 近两周独立商机 · 单位为笔',['渠道','上周','本周','已签'],leads.concat([['合计',total(leads,1),total(leads,2),total(leads,3)]]),'本周猪场询单 26 笔，已签 10 笔。牛场询单 15 笔，已签 6 笔。猪场新增询单最多，牛场签约率略高，为 40%。','未签询单不计入已确认订单。商机笔数和销售件数分开统计。')
+ if(i===5){
+ let rows=soldSeries.map((v,k)=>[(k+7)+' 月',forecastSeries[k],v,forecastSeries[k]-v]),high=rows.filter(x=>x[3]>0).length
+ return result('预测复盘','销售台账 · 华东区猪用产品 · 单位为件',['月份','预测','实际','偏差'],rows,'近六个月有 '+high+' 个月报高，'+(6-high)+' 个月报低。累计预测 '+N(total(rows,1))+' 件，实际 '+N(total(rows,2))+' 件，净高估 '+N(total(rows,3))+' 件。','偏差为预测减实际。12 月偏差最大，建议复核客户意向依据。')
+ }
+ if(i===6)return result('历史交付','协同单 SC-1023 · 华东区 · 已完成',['时间','节点','结果'],[['12/24','销售改量','900 → 960 件'],['12/25','生产评估','发起核对'],['12/27','采购回复','已核对'],['12/28','生产确认','回传销售']],'上次改量由生产负责人在 12 月 28 日确认，销售收到交付结论后再答复客户。流程已完成。','这是上期历史记录，不能当作本次变更的交付承诺。')
+ return result('到货记录','物流外箱 · 采购台账 · 12/29 快照',['单号','在途件数','预计到货'],consignments.map(([id,t,c,d])=>[id,c,d]),'两笔物流外箱共在途 '+total(consignments,2)+' 件。WL-702 的 80 件由 1 月 8 日改到 1 月 10 日。当前可用 360 件，未把在途算进去。','跟进 WL-702 的签收状态。外箱数量和成品订单是不同口径，不直接相加。')
+}
+function dataGrid(d){
+ return '<div class="ledger"><div class="split"><b>'+esc(d.title)+'</b><small>模拟数据</small></div><table aria-label="'+esc(d.title)+'"><thead><tr>'+d.headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+d.rows.map(row=>'<tr class="'+(row[0]==='合计'?'sum':'')+'">'+row.map(v=>'<td>'+esc(fmt(v))+'</td>').join('')+'</tr>').join('')+'</tbody></table><small>'+esc(d.src)+'</small></div>'
+}
+const nextCase=[4,5,6,7,0,1,2,3]
+function guestAnswer(m){
+ let d=m.idx>=0?dossier(m.idx):null
+ return '<div class="bubble">'+esc(m.q)+'</div><div class="answer"><div class="row blue">'+ico('star')+'<b>小汇'+(d?' · '+d.title:'')+'</b>'+(m.model?'<span class="modelStamp">'+esc(m.model)+' · 模拟':'')+'</div><p>'+esc(m.a)+'</p>'+(d?dataGrid(d)+'<p class="hintLine">'+esc(d.next)+'</p><div class="followCase">'+btn('trial:'+nextCase[m.idx],esc(examples[nextCase[m.idx]][2]),'msg','border')+btn('home','更多案例','home','link')+btn('departments','登录演示','user','link')+'</div>':m.lock?btn('departments','登录演示','user','solid space'):btn('tools','查看业务案例','home','border space'))+'</div>'
+}
+function guestAsk(raw){
+ let q=raw.trim();if(!q)return notify('请先输入问题或选择示例')
+ let idx=examples.findIndex(x=>x[2]===q)
+ let lock=idx<0&&/我的|我司|本公司|我们公司|真实|内部|底价|采购价|成本|薪资|工资|客户名单|权限|提交|上传|修改|查询采购库存|原材料|明细表/.test(q)
+ if(!lock&&idx<0){
+ if(/账龄|库龄|周转|占用|资金/.test(q))idx=3
+ else if(/在途|外箱|到货/.test(q))idx=7
+ else if(/询单|询价|牛场|转化|已签/.test(q))idx=4
+ else if(/历史交付|上次|上期交期|1023/.test(q))idx=6
+ else if(/交期|延期|交货|交付/.test(q))idx=2
+ else if(/半年|六个月|6个月|几个月/.test(q))idx=5
+ else if(/偏差|高估|报高|上月|少了多少/.test(q))idx=1
+ else if(/待确认|没确认|意向|多报|客户需求|猪场|1 月预测|1月预测/.test(q))idx=0
+ else if(guestTool>=0&&q==='查看示例')idx=guestTool
+ }
+ if(idx<0&&/订单|销售|采购|库存|企业|生产|待办|部门|预测/.test(q))lock=true
+ let a=lock?'请先登录演示，选择对应岗位后再查询企业信息。':idx<0?'访客只能查看模拟案例。可以问“12 月预测偏差主要来自哪家客户？”或“还有哪笔外箱没到货？”':dossier(idx).summary
+ if(!guestChat.length)guestHistory.unshift(guestChat)
+ guestChat.push({q,a,idx,lock,model:idx<0?'':(getModel(guestModel)||models[[2,2,0,2,2,2,0,0][idx]])[1]})
+ guestDraft='';guestDraw()
+}
+const roleCases=[[0,1,4,5,2,6],[2,6],[7,6],[],[],[4],[3,5,4]]
+function jobCases(){
+ let ids=roleCases[r]||[]
+ if(!ids.length)return ''
+ return '<div class="blockhead split"><b>业务数据</b><small>模拟台账</small></div><div class="jobCases">'+ids.map(i=>btn('biz:'+i,dossier(i,true).title,examples[i][0],'border')).join('')+'</div>'
+}
+function caseId(q){
+ let n=examples.findIndex(x=>x[2]===q)
+ if(n>=0)return n
+ if(/外箱|到货记录|WL-70/i.test(q))return 7
+ if(/历史交付|上次改量|上次客户|1023/.test(q))return 6
+ if(/近六个月预测|六个月偏差|半年预测|预测复盘|6个月预测/.test(q))return 5
+ if(/询单|商机转化|牛场|已签/.test(q))return 4
+ if(/占用资金|资金占用|库存资金|库龄|库存周转/.test(q))return 3
+ if(/交付节点|交货日期|要求.*交货/.test(q))return 2
+ if(/偏差归因|偏差集中|上月.*偏差|哪家.*偏差|高估最多/.test(q))return 1
+ if(/客户预测|客户拆分|没确认|待确认的客户|意向表|多报了|东岭|江湾/.test(q))return 0
+ return -1
+}
+function runCase(i,q){
+ let allowed=roleCases[r]?.includes(i),k=info(mode)?.[6]||mode
+ let flow=[2,6].includes(i)
+ route={id:mode==='auto'?(flow?'flow':'data'):mode,manual:mode!=='auto'};topic=flow?'lookup':'analysis'
+ if(!allowed||/原材料|成本|进价|薪资|工资|毛利|底价|内部报价|供应商|采购价|单价|个人信息/.test(q))return say(q,'权限受限｜当前岗位没有此项记录的访问权限。')
+ if(i===2&&locked())return say(q,waiting()+'。当前没有可查看的新增协同记录。','','部门待办 · 未派发')
+ if(!['auto','data','dept',...(flow?['flow']:[])].includes(k))return say(q,'当前专家无法分析这项业务，可切回自动匹配。','route')
+ if(/华南|华北|商品\s*B|不存在|去年|前年/.test(q))return say(q,'数据缺失｜这份演示台账没有匹配的区域、商品或时间记录。')
+ let d=dossier(i,true)
+ return say(q,d.summary+'\n'+d.next,'case'+i,d.src)
+}
+
+
+function casePanel(m){
+ let i=+m.kind.slice(4),d=m.snapshot
+ if(!d||!roleCases[r]?.includes(i))return board()
+ let next=nextCase[i],links=roleCases[r].includes(next)?btn('biz:'+next,dossier(next,true).title,'right','link'):''
+ return '<div class="split boardTitle"><h2>业务明细</h2>'+btn('overview','岗位看板','home','link')+'</div>'+dataGrid(d)+'<div class="card"><h3>小汇提醒</h3><p>'+esc(d.next)+'</p>'+links+((i===2||i===0)&&!locked()?btn('detail','查看当前任务','tasks','link'):'')+'</div>'
+}
+function roleBoard(){
+ let i=({0:0,1:locked()?6:2,2:7,5:4,6:3})[r]
+ if(i===undefined)return ''
+ let d=dossier(i,true)
+ return dataGrid(d)+btn('biz:'+i,'让小汇分析','star','link')
+}
+
+
+paths.panel='M3 5a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM15 4v16M8 9l3 3-3 3'
+paths.exit='M10 4H4v16h6M10 12h11M17 8l4 4-4 4'
+const brandBlock=brandPanel
+function guestSide(){
+ return '<aside>'+brandBlock()+btn('new','新建对话','plus','new')+btn('home','小汇助手','star','active')+'<div class="section">业务场景</div>'+examples.slice(0,4).map((x,i)=>btn('tool:'+i,x[1],x[0],guestTool===i?'active':'')).join('')+'<div class="section">企业空间</div>'+[['专家中心','home'],['协同任务','tasks'],['我的文件','folder']].map(([t,icn])=>btn('unlock',t+'<span class="fill"></span>'+ico('lock',14),icn)).join('')+'<div class="history"><div class="section">最近对话</div>'+(guestHistory.length?guestHistory.map((c,i)=>btn('guestThread:'+i,esc(c[0].q))).join(''):'<small class="quiet">暂无对话</small>')+'</div>'+btn('guide','演示指南','info')+btn('departments','<span class="sq">'+ico('user')+'</span><span class="fill"><b>未登录</b><small>选择演示身份</small></span>'+ico('right',14),'','profile row')+'</aside>'
+}
+function guestComposer(){
+ let current=examples[guestTool]
+ return '<div class="composer"><textarea maxlength="500" aria-label="给小汇发送消息" placeholder="'+(current?current[2]:'例如：12 月预测偏差主要来自哪家客户？')+'">'+esc(guestDraft)+'</textarea><div class="split tools"><div class="row">'+btn('tools','<span>'+(current?current[1]:'自动匹配')+'</span>'+ico('down',13),current?.[0]||'star','mode')+'</div><div class="row">'+btn('models','<span>'+(getModel(guestModel)?.[1]||'自动选模型')+'</span>'+ico('down',13),'layers','modelPick')+ic('send','send','发送','solid')+'</div></div></div>'
+}
+function guestDraw(){
+ document.body.classList.add('visitor');$('#views').innerHTML=''
+ const top=topGuest(),start=guestIntro()
+ let chat='<div class="thread content" role="log" aria-label="与小汇的对话">'+guestChat.map(guestAnswer).join('')+'</div>'
+ app.innerHTML=guestSide()+'<main>'+top+'<div class="grid"><section class="center"><div class="scroll">'+(guestChat.length?chat:start)+'</div>'+(guestChat.length?'<div class="foot">'+guestComposer()+note+'</div>':'')+'</section></div></main>'
+ if(guestChat.length){let el=$('.scroll'),last=el.querySelector('.bubble:nth-last-child(2)');el.scrollTop=last?Math.max(0,last.getBoundingClientRect().top-el.getBoundingClientRect().top-12):0}
+}
+function visitorCmd(a){
+ let [type,id]=a.split(':')
+ if(type==='cycle'){let top=$('.scroll').scrollTop;casePage=1-casePage;guestDraw();$('.scroll').scrollTop=top;$('[data-a="cycle"]').focus({preventScroll:true});return}
+ if(type==='tool'){guestTool=+id;casePage=guestTool>=4?1:0;guestDraft=examples[id]?.[2]||'';guestDraw();$('textarea').focus()}
+ else if(type==='trial')guestAsk(examples[id][2])
+ else if(type==='guestThread'){guestChat=guestHistory[id];guestDraft='';guestDraw()}
+ else if(a==='send')guestAsk($('textarea').value)
+ else if(a==='tools')picker('选择业务场景',rowChoice('tool:-1','star','自动匹配','按问题匹配示例',guestTool<0)+'<div id="pickList">'+examples.map((x,i)=>rowChoice('tool:'+i,x[0],x[1],x[2],guestTool===i)).join('')+'</div>','tools')
+ else if(a==='models')picker('选择模型','<p>访客体验仅模拟模型分配。</p>'+rowChoice('model:auto','star','按业务自动选择','优先匹配当前任务',!guestModel)+models.map(m=>rowChoice('model:'+m[0],m[4],m[1],m[2],guestModel===m[0])).join(''),'models')
+ else if(type==='model'){guestModel=getModel(id)?.[0]||'';guestDraw()}
+ else if(a==='new'||a==='home'){guestChat=[];guestDraft='';guestTool=-1;casePage=0;guestModel='';guestDraw()}
+ else if(a==='guide')pane('体验指南','<p>点击业务指标或问题，查看客户预测、历史偏差、交期与资金占用。「换一组」可查看其他案例。访客只看独立模拟数据，登录后查看演示工作台的实际进度。访客对话只保留到登录或刷新。</p><p>点击「登录演示」选择岗位，在销售部依次询问销售趋势、交期和周报，观察看板变化。通过左下角身份菜单切换岗位或退出。</p><p>身份、模型、业务数据均为模拟。请勿输入真实敏感信息。</p>'+btn('departments','选择演示身份','user','solid'))
+ else if(a==='unlock')pane('登录后进入企业空间','<p>请选择一个演示身份，查看该岗位可用的专家、任务和资料。</p>'+btn('departments','登录演示','user','solid'))
+}
+function identities(q=''){
+ let list=names.map((_,i)=>i),recent=(db.recent||[]).filter(i=>names[i]).slice(0,2)
+ const row=i=>rowChoice('login'+i,['chart','box','tasks','bars','users','star','layers'][i]||'home',deptName(i)+' · '+jobTitle(i),jobs[i],signed&&i===r,['','purple','mint','orange'][i%4])
+ if(q.trim())return list.filter(i=>(deptName(i)+jobTitle(i)+jobs[i]).toLowerCase().includes(q.trim().toLowerCase())).map(row).join('')||'<p>没有匹配的岗位，可换个关键词或新增演示部门。</p>'
+ return (recent.length?'<div class="pickLabel">最近体验</div>'+recent.map(row).join(''):'')+'<div class="pickLabel">全部部门 · '+list.length+' 个岗位</div>'+list.map(row).join('')
+}
+function loginDialog(){
+ pane(signed?'切换演示身份':'选择演示身份','<p class="loginSub">仅用于演示。正式环境由企业登录识别岗位和权限。</p><input type="search" id="pickSearch" data-type="identity" placeholder="搜索部门或岗位" aria-label="搜索部门或岗位"><div id="pickList">'+identities()+'</div><div class="pickBottom">'+btn('addDept','新增演示部门','plus','link')+'</div>')
+ dlg.classList.add('identity')
+}
+function signIn(i){
+ if(!Number.isInteger(i)||!names[i])return
+ epoch++;signed=true;fold=false;monthly=true;guestChat=[];guestHistory=[];guestDraft='';guestTool=-1;guestModel='';casePage=0
+ db.recent=[i,...(db.recent||[]).filter(n=>n!==i)].slice(0,2)
+ document.body.classList.remove('visitor','folded');dlg.innerHTML='';go(i)
+}
+function signOut(){
+ signed=false;epoch++;r=-1;thread=-1;page='assistant';draft='';pendingFile='';pending=null;mode='auto';route=null;override='';topic='';own=false
+ dlg.close();dlg.innerHTML='';$('.toast')?.remove();$('#upload').value='';document.body.classList.remove('folded');guestDraw()
+}
+function account(){
+ pane('当前演示身份','<div class="persona row">'+user(r)+'</div>'+task('rights','lock','查看岗位权限','了解当前可访问的业务范围')+task('departments','users','切换演示身份','保留本岗位的对话与协同进度','purple')+task('logout','exit','退出登录','回到访客首页，保留本机演示记录','orange'))
+}
+function memberBar(){return '<nav class="views"><div class="row"><span class="demoTitle">演示环境</span>'+btn('departments',names[r]+' · '+jobTitle(r)+ico('down',14),'users','deptPick')+'</div><div class="row"><small class="wide">模拟岗位权限</small>'+btn('reset','重置','refresh','link')+ic('account','user','我的身份')+'</div></nav>'}
+
+
+function classify(m){
+ if(!m||!m.level||m.kind==='route'||m.kind==='clarify')return ''
+ if(m.snapshot)return 'case'
+ if(/简报|总结|摘要|周报/.test(m.q)&&/草稿未发送/.test(m.a))return 'document'
+ if(space())return /权限|哪些数据/.test(m.q)?'':'metric'
+ if(r===0&&/销售系统|预测与实际/.test(m.source||'')&&!m.kind)return 'trend'
+ if(r===2&&/采购系统/.test(m.source||''))return 'inventory'
+ if(!locked()&&['task','review'].includes(m.kind))return 'delivery'
+ return ''
+}
+function activePanel(){
+ const m=page==='assistant'?db.chats[r]?.[thread]?.at(-1):null
+ return [classify(m),m]
+}
+function focusBoard(){
+ let [kind,m]=activePanel()
+ if(!kind)return board()
+ if(kind==='case')return casePanel(m)
+ let title=({trend:'销售趋势',delivery:'交付进度',document:'文档预览',inventory:'库存概览',metric:r===6?'经营概览':'指标分析'})[kind]
+ let h='<div class="split boardTitle"><h2>'+title+'</h2>'+btn('overview','岗位看板','home','link')+'</div>'
+ if(kind==='document')return h+'<div class="card paperPreview"><div class="row blue">'+ico('file')+'<b>'+(m.q.includes('周报')?'工作周报':'业务简报')+'</b></div><div class="docText">'+esc(m.a)+'</div><small>对话快照 · '+esc(m.when)+'</small></div>'+btn('exportDoc','下载草稿','file','border')
+ if(kind==='trend')return h+'<div class="card"><div class="split"><h3>商品 A · 华东区</h3>'+btn('period',(monthly?'近 6 个月':'近 6 周')+ico('down',13),'','link')+'</div><div class="num">'+(monthly?'1,000':'285')+'<small> 件</small></div><div class="legend"><span><i></i>销售量</span><span><i class="dashed"></i>去年同期</span></div>'+chart()+'</div><div class="card"><h3>本次分析</h3><p>'+esc(m.a)+'</p></div>'
+ if(kind==='delivery')return h+'<div class="card"><small>'+num()+' · 最新状态</small><h3 class="space">商品 A · '+labels[st]+'</h3><p>'+(st===4?esc(db.delivery):st===0?'尚未提交，交期待评估。':'等待'+names[owners[st]]+'处理，交期暂未确认。')+'</p>'+timeline()+btn('detail','查看任务详情','tasks','border space')+'</div>'
+ if(kind==='inventory')return h+'<div class="card"><h3>物流外箱 · 可用库存</h3><div class="num">360<small> 件</small></div><p>另有 180 件在途，暂不计入可用库存。</p>'+btn('evidence','查看依据','book','link')+'</div>'
+ return h+localBoard().slice(localBoard().indexOf('<div class="card">'))
+}
+function toggleBoard(){
+ if(innerWidth<=780){$('.rail').classList.toggle('open');return}
+ fold=!fold;document.body.classList.toggle('folded',fold)
+ let b=$('[data-a="board"]');b.title=fold?'展开看板':'收起看板';b.setAttribute('aria-label',b.title);b.setAttribute('aria-expanded',String(!fold))
+}
+function panelButton(){
+ let t=innerWidth<=780?'查看看板':fold?'展开看板':'收起看板'
+ return btn('board','<span>看板</span>','panel','toggleRail',t)
+}
+function exportDoc(){
+ let [kind,m]=activePanel();if(kind!=='document')return
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([m.a],{type:'text/plain;charset=utf-8'}));a.download='工作简报-演示草稿.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+window.addEventListener('pageshow',e=>{if(e.persisted)signOut()})
+
+
+signOut()
+</script></body></html>
