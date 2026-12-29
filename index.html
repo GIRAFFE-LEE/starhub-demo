@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102634"><meta name="description" content="星枢 StarHub · 与小汇一起查看销售预测、客户需求和交付进度。交互原型，使用模拟数据。"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 36 36%27%3E%3Crect width=%2736%27 height=%2736%27 rx=%279%27 fill=%27%23122f3b%27/%3E%3Cpath fill=%27%2379ecd2%27 d=%27M18 1Q19 17 35 18Q19 19 18 35Q17 19 1 18Q17 17 18 1%27/%3E%3C/svg%3E"><title>星枢 StarHub · 动物疫苗产销协同</title>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102634"><meta name="description" content="星枢 StarHub · 与小汇一起查看销售预测、客户需求和交付进度。交互原型，使用模拟数据。"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 36 36%27%3E%3Crect width=%2736%27 height=%2736%27 rx=%279%27 fill=%27%23122f3b%27/%3E%3Cpath fill=%27%2379ecd2%27 d=%27M18 1Q19 17 35 18Q19 19 18 35Q17 19 1 18Q17 17 18 1%27/%3E%3C/svg%3E"><title>星枢 StarHub · 企业智能工作空间</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#19273e;background:white;font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;--b:#006f65;--l:#e5eaf2;--m:#65748d}button,input,textarea{font:inherit;color:inherit}button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 13px;border:0;border-radius:9px;background:none;cursor:pointer;transition:background .14s}button:hover{background:#edf2fc}button:focus-visible{outline:2px solid var(--b)}svg{flex:none;vertical-align:middle}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,2.2vw,36px);letter-spacing:-1px;line-height:1.35}h2{font-size:18px}h3{font-size:16px}small,.sub{color:var(--m);font-size:13px}.blue{color:var(--b)}.row{display:flex;align-items:center;gap:10px}.split{display:flex;align-items:center;justify-content:space-between;gap:8px}.fill{flex:1;min-width:0}.border{border:1px solid #dce3ef;background:white}.solid{background:var(--b);color:white;font-weight:500;box-shadow:0 2px 4px #2552c91c}.solid:hover{background:#1349d2}.icon{padding:7px}.avatar,.sq{display:grid;place-items:center;border-radius:10px;width:36px;height:36px;background:#edf3ff;color:var(--b);flex-shrink:0}.avatar{border-radius:50%;background:#dce8ff;color:#2757b6;font-weight:600}.sq.mint{color:#078a73;background:#e4f8f3}.sq.purple{color:#7352d4;background:#f1edff}.sq.orange{background:#fff1e1;color:#cb7417}
 #app{display:grid;grid-template-columns:clamp(196px,16vw,248px) minmax(0,1fr);height:100dvh;min-height:550px}
@@ -315,6 +315,13 @@ input,select,textarea,.custom .maprow select,.catalog input,.picker input{font-s
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media(prefers-reduced-motion:no-preference){dialog[open]{animation:starShow .16s ease-out}@keyframes starShow{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}}
 
+.visitor .guestStart.content{max-width:884px;padding-top:clamp(32px,9vh,108px)}
+.inbox{margin:26px 0 12px}.inbox>.split{padding:0 2px 9px;font-size:15px}
+.leadbox{margin-top:22px}.leadbox .task,.focus8{background:linear-gradient(105deg,#e5f7f2,#f6fbfa);border:1px solid #cce9e2;border-radius:16px;padding:18px 20px;width:100%;text-align:left}
+.leadbox .task:hover{border-color:#52ab9f}.leadbox .task b{font-size:16px}.leadbox .task small{margin-top:5px}
+.inbox .idea{display:flex;width:100%;gap:13px;align-items:center;text-align:left;background:transparent;border-radius:10px;padding:10px 6px;color:#274253;line-height:1.55;font-size:15px}.inbox .idea:hover{background:#e9f4f2}.idea .sq{height:32px;width:32px;flex-shrink:0}.idea>svg{color:#738b93}.focus8 p{line-height:1.75;margin:6px 0 15px}.focus8 .act{flex-wrap:wrap}
+body.folded .start.content{max-width:874px;padding-top:clamp(32px,10vh,108px)}
+@media(max-width:780px){.visitor .guestStart.content,body.folded .start.content{padding-top:26px}.leadbox .task,.focus8{padding:14px}.leadbox .task b,.inbox .idea{font-size:14px}.leadbox .task small{font-size:12px}.inbox{margin:18px 0 6px}.inbox .idea{padding:9px 2px;gap:9px}.leadbox{margin-top:16px}}
 </style>
 <body><div id="views"></div><div id="app"></div><dialog id="modal"></dialog><input type="file" accept=".xlsx,.csv,.txt" hidden id="upload"><script>
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#modal')
@@ -344,7 +351,8 @@ function caseMetrics(){
  return '<div class="caseMetrics" aria-label="华东区模拟数据">'+[[0,'1 月销售预测','1,200','件','较原报 +20%'],[1,'12 月实际销量','1,000','件','比预测少 100 件'],[3,'库存资金占用','60','万元','超 60 天占 25%']].map(([id,label,value,unit,sub],i)=>btn('trial:'+id,'<small>'+label+'</small><b>'+value+'<em>'+unit+'</em></b><small>'+sub+'</small>'+chartlet(i),'','metricBtn')).join('')+'</div>'
 }
 function guestCases(){
- return '<div class="sampleRows"><div class="split sectionTitle"><h2>华东区产销概览</h2><small>模拟数据 · 12 月 29 日</small></div>'+caseMetrics()+'<div class="split sectionTitle"><h2>问问小汇</h2>'+btn('cycle','换一组','refresh','link')+'</div><div class="caseList">'+examples.slice(casePage*4,casePage*4+4).map(([i,t,q],k)=>btn('trial:'+(casePage*4+k),'<span class="row topicTitle"><span class="sq '+['mint','indigo','sky','orange'][k]+'">'+ico(i,17)+'</span><b>'+t+'</b><span class="fill"></span>'+ico('corner',16)+'</span><span class="caseQ">'+esc(q)+'</span>','','sampleRow')).join('')+'</div></div>'
+ const rows=examples.slice(casePage*4,casePage*4+4).map(([i,t,q],k)=>btn('trial:'+(casePage*4+k),'<span class="sq '+['mint','indigo','sky','orange'][k]+'">'+ico(i,17)+'</span><span class="fill">'+esc(q)+'</span>'+ico('corner',15),'','idea')).join('')
+ return '<div class="inbox"><div class="split"><b>试着问小汇</b>'+btn('cycle','换一组','refresh','link')+'</div>'+rows+'</div>'
 }
 function brandPanel(){
  return '<div class="brand row">'+logo+'<b>星枢<span>StarHub</span></b><span class="fill"></span>'+ic('menu','close','关闭导航','mob')+'</div>'
@@ -356,10 +364,8 @@ function topGuest(){
  return '<header class="split"><div class="row">'+ic('menu','menu','导航','mob')+ic('foldNav','fold','收起导航','foldNav')+'<span class="mobileName">星枢 StarHub</span><strong>小汇助手</strong><small class="demoTag">访客体验</small></div><div class="row">'+ic('guide','info','演示指南')+btn('departments','登录演示'+ico('right',15),'','solid enter')+'</div></header>'
 }
 function guestIntro(){
- return '<div class="guestStart content">'+aurora()+greet('动物疫苗产销协同助手 · 从客户需求到交付跟进')+guestComposer()+guestCases()+'<div class="enterLine">'+ico('lock',14)+'<span>登录演示，查看各岗位的任务和看板</span>'+btn('departments','选择身份'+ico('right',13),'','link')+'</div>'+note+'</div>'
+ return '<div class="guestStart content">'+aurora()+greet('说说你要处理的事，我来核对信息、跟进进展、起草回复。')+guestComposer()+'<div class="leadbox">'+task('experience','star','客户催交期，帮我看看怎么回','体验一次完整对话 · 动物疫苗企业模拟案例','mint')+'</div>'+guestCases()+note+'</div>'
 }
-
-
 const btn=(a,l,i='',cl='',tip='')=>'<button data-a="'+a+'" class="'+cl+'" '+(tip?'aria-label="'+tip+'" title="'+tip+'"':'')+'>'+(i?ico(i,cl.includes('link')?15:18):'')+l+'</button>',ic=(a,i,l,cl='')=>btn(a,'',i,'icon '+cl,l)
 const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const N=n=>n.toLocaleString('en-US'), key='zhixie.assistant.v3', names=['销售部','生产部','采购部'],roles=['销售','生产','采购'],jobs=['预测管理','计划评估','供应核对'],labels=['待确认','待生产评估','待采购反馈','待确认交期','已完成'],owners=[0,1,2,1,0],verbs=['确认提交','发起采购协同','反馈供应情况','确认交付','新建预测'],prompts=[['调整销售预测','查看交期影响','分析销售趋势'],['查看需求变更','查看协同进度','查看排期'],['查看供应任务','查看协同进度','查询库存']]
@@ -402,7 +408,7 @@ if(locked())return teaser();let wait=false
 return '<div class="card"><div class="split"><div class="row"><div class="sq">'+ico('box',21)+'</div><div><h3>商品 A · 1 月销售预测变更</h3><small>华东区　/　'+num()+'</small></div></div><span class="tag '+(st===4?'ok':'')+'">'+(wait?'未提交':labels[st])+'</span></div><div style="height:16px"></div>'+steps()+
 (wait?'<p>暂未收到协同任务，发起后将同步到此处。</p>':stats())+
 (st?'<p>'+['','预测已提交，等待生产评估。原排期保持不变。','生产已发起协同，请采购核对供应情况。',r===0?'供应情况已核对，等待生产确认交期。':'采购反馈：'+esc(db.feedback)+'。请生产确认交期。','交付反馈：'+esc(db.delivery)+'。'][st]+'</p>':'')+
-(st!==4?insight():'')+'<div class="split bottom">'+(!st&&r===0?btn('file',esc(db.source),'file','file'):btn('detail','查看进度','tasks','file'))+'<div class="act">'+(st===1&&own?btn('skip','无需采购协同','','border'):st===0&&own?btn('edit','修改','','border'):'')+action()+'</div></div></div>'}
+(r===0&&!st?'<p class="hintLine">'+esc(discrepancy())+'</p>':'')+(st!==4?insight():'')+'<div class="split bottom">'+(!st&&r===0?btn('file',esc(db.source),'file','file'):btn('detail','查看进度','tasks','file'))+'<div class="act">'+(st===1&&own?btn('skip','无需采购协同','','border'):st===0&&own?btn('edit','修改','','border'):'')+action()+'</div></div></div>'}
 
 db.r=-1;thread=-1
 let page='assistant',mode='auto',filter='全部',search='',draft='',route=null,focusTask=false
@@ -418,7 +424,8 @@ let list=space()?localExperts():[
 function info(id){return experts().find(e=>e[0]===id)}
 function orb(){return '<svg class="orb" viewBox="0 0 110 110" fill="none" aria-hidden="true"><defs><linearGradient id="ribbon" x1="12" y1="10" x2="91" y2="95" gradientUnits="userSpaceOnUse"><stop stop-color="#71e4ce"/><stop offset=".4" stop-color="#049c97"/><stop offset=".72" stop-color="#1479a6"/><stop offset="1" stop-color="#63cae0"/></linearGradient></defs>'+Array.from({length:44},(_,i)=>'<ellipse cx="55" cy="55" rx="47" ry="'+(21+7*Math.cos(i*.145))+'" transform="rotate('+(i*4.1+14)+' 55 55)" stroke="url(#ribbon)" stroke-width="1.55" opacity=".78"/>').join('')+'<path d="M55 38Q56 53 72 55Q57 56 55 72Q53 57 38 55Q53 54 55 38" fill="#087672"/></svg>'}
 function side(){
-return '<aside>'+brandPanel()+btn('new','新建对话','plus','new')+btn('home','小汇助手','star',page==='assistant'&&thread===-1?'active':'')+btn('experts','专家中心','home',page==='experts'?'active':'')+btn('tasks','协同任务'+(own&&st<4?'<span class="count">1</span>':''),'tasks')+btn('files','我的文件','folder')+'<div class="section">常用专家</div>'+favorites().map(e=>btn('switch:'+e[0],esc(e[1]),e[3],mode===e[0]?'active':'')).join('')+'<div class="history"><div class="section">最近对话</div>'+db.chats[r].map((a,i)=>btn('thread'+i,esc(a[0].q))).join('')+(space()?'':btn('trend',r===0?'本月业务数据分析':'协同任务进度')+btn('old','华东区交付确认'))+'</div>'+btn('guide','演示指南','info')+btn('account',user(r)+ico('down',16),'','profile row')+'</aside>'}
+return '<aside>'+brandPanel()+btn('new','新建对话','plus','new')+btn('home','小汇助手','star',page==='assistant'&&thread===-1?'active':'')+btn('experts','专家中心','home',page==='experts'?'active':'')+btn('tasks','协同任务'+(own&&st<4?'<span class="count">1</span>':''),'tasks')+btn('files','我的文件','folder')
++'<div class="history"><div class="section">最近对话</div>'+db.chats[r].map((a,i)=>btn('thread'+i,esc(a[0].q))).join('')+(db.chats[r].length?'':'<small class="quiet">还没有对话</small>')+'</div>'+btn('guide','演示指南','info')+btn('account',user(r)+ico('down',16),'','profile row')+'</aside>'}
 function favorites(){return [...new Set([...(db.pins?.[r]||[]),'dept','flow','data'])].map(info).filter(Boolean).slice(0,3)}
 function tiles(arr,full=false){return '<div class="experts">'+(arr.length?arr.map(([id,name,desc,i,cl])=>{let fav=db.pins?.[r]?.includes(id);let icon='<span class="sq '+cl+'">'+ico(i)+'</span>';return full?'<div class="expert"><div class="split">'+icon+btn('pin:'+id,fav?'已收藏':'收藏','',fav?'link mark':'link')+'</div><b>'+esc(name)+'</b><small class="fill">'+esc(desc)+'</small><div class="split">'+btn('switch:'+id,'开始使用','','border blue')+(id.startsWith('my')?btn('remove:'+id,'移除','','link'):'')+'</div></div>':btn('switch:'+id,icon+'<b>'+esc(name)+'</b><small>'+esc(desc)+'</small>','','expert')}).join(''):'<p class="empty">这里还没有匹配的专家。可以换个关键词，或创建自己的快捷专家。</p>')+'</div>'}
 function results(){return tiles(experts().filter(e=>(filter==='全部'||filter==='企业专家'&&!e[6]||filter==='我的专家'&&e[6]||filter==='收藏'&&db.pins?.[r]?.includes(e[0]))&&(e[1]+e[2]).includes(search.trim())),true)}
@@ -429,14 +436,31 @@ const note='<div class="note">数据与回答均为本地模拟，未连接真�
 function reminder(){if(space())return localReminder();
 let title=locked()?waiting():['华东区 · 猪用疫苗（商品 A）预测有变动','销售部已提交新的预测','收到一笔供应核对请求','供应情况已反馈','交付结论已回传'][st],desc=locked()?'当前无需处理。可先查看岗位权限或企业规则。':st===4?esc(db.delivery):st===3&&r===1?esc(db.feedback):'1 月预测从 '+N(db.base)+' 件调整为 '+N(db.qty)+' 件，变化 '+ratio()+'。'+(st===0?'请先核对再提交。':flowLabel()+'。')
 return '<div class="blockhead split"><b class="row">'+ico('bell',17)+'工作提醒</b>'+btn('tasks','全部任务','','link')+'</div><div class="mini"><div class="row"><div class="sq">'+ico('box',22)+'</div><div class="fill"><h3>'+title+(locked()?'':'<span class="tag '+(st===4?'ok':'')+'">'+labels[st]+'</span>')+'</h3><p>'+desc+'</p></div></div><div class="act">'+(locked()?btn('rights','查看岗位权限','lock','link'):btn('brief','查看分析','chart','link')+(r===0&&st===0?btn('edit','修改','','border'):'')+(r===1&&st===1?btn('skip','无需采购协同','','border'):''))+(own&&st<4?btn('review',['核对并提交','评估需求','核对供应','确认交期'][st],'','solid'):action())+'</div></div>'}
-function welcome(){return '<div class="start content"><div class="salute">'+orb()+'<div><h1>你好，我是 <b>'+'小汇'+'</b></h1><p>'+(info(mode)?esc(info(mode)[2]):(['我可以核对华东区客户预测、销售偏差和交期。','我可以追踪销售变更、交付节点和待确认事项。','我可以核对物流外箱的在途记录和到货变动。'][r]||'今天要看哪些业务数据？'))+'</p></div></div>'+composer()+chips()+(!news?reminder()+jobCases():'')+'<div class="blockhead split"><b>常用专家</b>'+btn('experts','专家中心'+ico('right',14),'','link')+'</div>'+tiles(favorites())+note+'</div>'}
+function discrepancy(){
+ const gap=db.qty-total(accounts,2)
+ return gap?'当前总量和客户明细相差 '+N(Math.abs(gap))+' 件，'+(gap>0?'新增部分尚未分配到客户。':'请核对哪些客户调低了需求。'):'客户意向中还有 220 件待确认，建议先回访东岭猪场。'
+}
+function focusLine(){
+ if(space())return localReminder()+jobCases()
+ const idle=locked(),extra=db.qty-1100
+ let title=idle?waiting():['有一份预测等你核对','销售已提交，正在评估交期','正在核实到货时间','供应已反馈，等待确认交期','已完成 · 交付结论已回传'][st]
+ let body=idle?'收到新请求后，这里会显示需要你处理的事。':r===0?(st===0?'华东区 1 月预测 '+N(db.qty)+' 件。'+discrepancy():st===4?db.delivery:'交期还没确认。可以先给客户一份进度回复。'):r===1?(st===3?db.feedback:st===4?db.delivery:'需求 '+N(db.qty)+' 件，'+(extra>0?'比现有计划多 '+N(extra)+' 件。':'现有计划可覆盖。')):st===2?'外箱有一笔 80 件的到货时间变了，请核对。':'供应信息已反馈。'
+ let link=idle?'rights':st===4?(r?'detail':'replyClient'):own?'review':'detail'
+ let label=idle?'查看权限':st===4?(r?'查看结论':'起草客户回复'):own?['核对预测','评估影响','核对供应','确认交期'][st]:'查看进度'
+ return '<div class="inbox"><div class="split"><b>小汇提醒</b>'+btn('tasks','查看全部','right','link')+'</div><div class="focus8"><b>'+esc(title)+'</b><p>'+esc(body)+'</p><div class="act">'+btn(link,label,'','solid')+(r===1&&st===1?btn('skip','无需采购协同','','border'):r===0&&st===0?btn('biz:0','查看客户明细','','border'):r===0&&st<4?btn('replyClient','起草客户回复','','border'):r===2&&st===2?btn('biz:7','查看到货记录','','border'):'')+'</div></div></div>'
+}
+function welcome(){return '<div class="start content">'+greet(info(mode)?esc(info(mode)[2]):space()?'今天想先处理什么？':['需要我核对预测，还是帮你回复客户？','我可以帮你查计划差额，跟进交期。','我可以帮你核对在途记录和到货变化。'][r])+composer()+chips()+(!news?focusLine():'')+note+'</div>'}
+
 function messages(chat){return '<div class="thread content" role="log" aria-label="与小汇的对话">'+chat.map((m,i)=>{
 let latest=i===chat.length-1,live=m.seq===db.seq&&m.stage===st&&m.rev===db.qty,cta=''
 if(latest&&m.kind==='clarify'&&live)cta='<div class="act">'+btn('prefill','填写新数量','file','border')+btn('upload','上传文件','paper','border')+'</div>'
 if(latest&&m.kind==='route')cta=btn('reroute','用自动匹配处理','','border blue')
 if(latest&&m.kind==='review'&&live)cta=ticket()
 if(latest&&m.kind==='task'&&live)cta='<div class="act">'+btn('detail','查看任务','tasks','border')+(own&&st!==4?btn('review','处理这笔任务','','solid'):'')+'</div>'
-if(m.snapshot){cta='<details class="rows"><summary>查看模拟台账</summary>'+dataGrid(m.snapshot)+'</details>'+(latest?jobCases():'')}
+if(m.snapshot){cta='<details class="rows"><summary>查看模拟台账</summary>'+dataGrid(m.snapshot)+'</details>'+(latest&&live&&own&&st<4?btn('review',['核对预测','评估需求','核对供应','确认交期'][st],'','solid space'):latest&&live&&r===0?btn('replyClient','起草客户回复','file','border space'):'')}
+if(latest&&r===0&&m.kind==='case0'&&live&&m.q===examples[0][2])cta+=btn('prioritize','先联系谁？','users','border space')
+if(latest&&r===0&&m.kind==='task'&&live&&!/草稿未发送/.test(m.a))cta+=btn('replyClient','帮我回复客户','file','border space')
+if(latest&&m.kind==='client'&&!live)cta='<small>进度已变化，这份草稿已过期。</small>'+btn('replyClient','重新起草','','link')
 if(latest&&m.kind==='draft')cta=btn('edit','查看当前预测','file','border space')
 if(latest&&['review','clarify','task'].includes(m.kind)&&!live)cta='<small>这条记录为历史快照。</small>'+btn('detail','查看最新任务','','link')
 return '<div class="bubble">'+esc(m.q)+'</div><div class="answer"><div class="row blue">'+ico('star')+'<b>'+esc(m.name==='智'+'协 AI'?'小汇':m.name||'小汇')+'</b>'+(m.model?'<span class="modelStamp">'+esc(m.model)+(m.level?' · '+esc(m.level)+' · 模拟':'')+'</span>':'')+'<small>'+esc(m.when||'')+'</small></div><details '+(m.level==='深入'?'open':'')+'><summary>'+esc(m.title||'处理记录')+' · 查看步骤</summary>'+(m.trace||[]).map(t=>'<div class="trace">'+ico('check',14)+esc(t)+'</div>').join('')+'</details><p>'+esc(m.level==='快速'?m.a.split('\n来源：')[0]:m.a)+'</p>'+(m.level&&m.level!=='快速'&&m.source&&!m.a.includes('来源：')&&!m.a.includes('依据：')?'<small class="sourceLine">依据 · '+esc(m.source)+'</small>':'')+cta+'</div>'
@@ -444,6 +468,8 @@ return '<div class="bubble">'+esc(m.q)+'</div><div class="answer"><div class="ro
 function render(end=false){
  if(!signed)return guestDraw();sync();save();$('#views').innerHTML=memberBar()
  const center=page==='experts',chat=db.chats[r][thread]
+ if(!chat&&!space()&&!center){fold=true;document.body.classList.add('folded')}
+ if(end&&chat&&activePanel()[0]){fold=false;document.body.classList.remove('folded')}
  app.innerHTML=side()+'<main><header class="split"><div class="row">'+ic('menu','menu','导航','mob')+ic('foldNav','fold','收起导航','foldNav')+'<span class="crumb">'+names[r]+'工作台　/　</span><strong>'+(center?'专家中心':'小汇助手')+'</strong></div><div class="row">'+ic('experts','home','打开专家中心','mob')+ic('tasks','bell','消息通知','hidephone')+panelButton()+ic('guide','info','演示说明')+'</div></header><div class="grid"><section class="center"><div class="scroll">'+(center?catalog():chat?messages(chat):welcome())+'</div>'+(!center&&chat?'<div class="foot">'+composer()+note+'</div>':'')+'</section><section class="rail" aria-label="动态看板">'+focusBoard()+'</section></div></main>'
  if(end&&chat){let el=$('.scroll'),ans=el.querySelector('.answer:last-child');el.scrollTop=ans?ans.offsetTop-70:el.scrollHeight}
 }
@@ -479,6 +505,11 @@ function review(q){
 }
 function ask(raw){
  let q=raw.trim();if(!q)return notify('请先输入问题或选择示例')
+ if(r===0&&db.chats[r]?.[thread]?.at(-1)?.snapshot&&/^(那|所以)?(我)?(先找谁|先联系谁|先回访谁|优先联系谁)[？?。]?$/.test(q)&&db.chats[r][thread].at(-1).kind==='case0'){
+ route={id:'dept'};topic='lookup';return say(q,'建议先联系东岭猪场，核实仍未确认的 140 件和期望交期。江湾猪场、海岚经销各有 40 件待确认。','case0','客户意向表 · 按待确认数量比较')}
+ if(r===0&&/^(请)?(帮我)?(写|起草|生成)?(一份|一段)?(客户回复|回复客户|回客户|怎么回|怎么回复客户|该怎么回复客户)[。？?]?$/.test(q)){
+ route={id:'doc'};topic='writing'
+ return say(q,(st===4?'您好，关于您咨询的交付安排，已核实的最新结论如下。\n'+db.delivery:'您好，您的交付需求已收到。我们正在核实具体的交付时间，确认后会及时回复您。')+'\n\n草稿未发送 · '+(st===4?'请核对对外表述。':'交期尚未确认，暂不承诺日期。'),'client',num()+' · '+labels[st])}
  let ci=caseId(q);if(ci>=0)return runCase(ci,q)
  if(space())return localAsk(q)
  let previous=db.chats[r][thread]?.at(-1),follow=previous?.kind==='clarify'&&previous.seq===db.seq&&previous.stage===st&&previous.rev===db.qty
@@ -591,6 +622,8 @@ if(a==='commit')return commit()
 if(a==='update'){let n=Number($('#qty').value);if(!Number.isInteger(n)||n<1||n>99999||n===(st===4?db.qty:db.base))return $('#err').textContent='请输入与原预测不同的 1 至 99999 整数'
 prepare(n,pendingFile||'手动调整 · 销售预测');pendingFile='';dlg.close();mode='auto';page='assistant';review('核对调整后的预测');return}
 dlg.close();$('aside').classList.remove('open');$('.rail')?.classList.remove('open');if(manage(a))return
+if(a==='prioritize'&&r===0)return ask('先联系谁？')
+if(a==='replyClient'&&r===0){mode='auto';return ask('帮我回复客户')}
 if(a==='writeBrief')ask('帮我写协同简报')
 else if(a==='home')go()
 else if(a==='evidence')evidence()
@@ -832,10 +865,12 @@ function dataGrid(d){
 const nextCase=[4,5,6,7,0,1,2,3]
 function guestAnswer(m){
  let d=m.idx>=0?dossier(m.idx):null
- return '<div class="bubble">'+esc(m.q)+'</div><div class="answer"><div class="row blue">'+ico('star')+'<b>小汇'+(d?' · '+d.title:'')+'</b>'+(m.model?'<span class="modelStamp">'+esc(m.model)+' · 模拟':'')+'</div><p>'+esc(m.a)+'</p>'+(d?dataGrid(d)+'<p class="hintLine">'+esc(d.next)+'</p><div class="followCase">'+btn('trial:'+nextCase[m.idx],esc(examples[nextCase[m.idx]][2]),'msg','border')+btn('home','更多案例','home','link')+btn('departments','登录演示','user','link')+'</div>':m.lock?btn('departments','登录演示','user','solid space'):btn('tools','查看业务案例','home','border space'))+'</div>'
+ return '<div class="bubble">'+esc(m.q)+'</div><div class="answer"><div class="row blue">'+ico('star')+'<b>小汇'+(d?' · '+d.title:'')+'</b>'+(m.model?'<span class="modelStamp">'+esc(m.model)+' · 模拟':'')+'</div><p>'+esc(m.a)+'</p>'+(m.sample?btn('departments','进入岗位体验','users','solid space'):d?(m.idx===2?btn('sampleReply','帮我起草客户回复','file','solid space'):'')+dataGrid(d)+'<p class="hintLine">'+esc(d.next)+'</p><div class="followCase">'+btn('trial:'+nextCase[m.idx],esc(examples[nextCase[m.idx]][2]),'msg','border')+btn('home','更多案例','home','link')+btn('departments','登录演示','user','link')+'</div>':m.lock?btn('departments','登录演示','user','solid space'):btn('tools','查看业务案例','home','border space'))+'</div>'
 }
 function guestAsk(raw){
  let q=raw.trim();if(!q)return notify('请先输入问题或选择示例')
+ if((guestChat.at(-1)?.idx===2||guestChat.at(-1)?.sample)&&/^(帮我)?(起草|写|生成)?(一份|一段)?(客户回复|回复客户|怎么回)[？?。]?$/.test(q)){
+ guestChat.push({idx:-1,q,a:'您好，您希望 1 月 20 日交货的要求已收到。我们还在核实可交付时间，确认后会第一时间回复您。\n\n草稿未发送 · 生产尚未确认交期，暂不承诺日期。',sample:true});guestDraft='';guestDraw();return}
  let idx=examples.findIndex(x=>x[2]===q)
  let lock=idx<0&&/我的|我司|本公司|我们公司|真实|内部|底价|采购价|成本|薪资|工资|客户名单|权限|提交|上传|修改|查询采购库存|原材料|明细表/.test(q)
  if(!lock&&idx<0){
@@ -905,11 +940,11 @@ paths.panel='M3 5a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-
 paths.exit='M10 4H4v16h6M10 12h11M17 8l4 4-4 4'
 const brandBlock=brandPanel
 function guestSide(){
- return '<aside>'+brandBlock()+btn('new','新建对话','plus','new')+btn('home','小汇助手','star','active')+'<div class="section">业务场景</div>'+examples.slice(0,4).map((x,i)=>btn('tool:'+i,x[1],x[0],guestTool===i?'active':'')).join('')+'<div class="section">企业空间</div>'+[['专家中心','home'],['协同任务','tasks'],['我的文件','folder']].map(([t,icn])=>btn('unlock',t+'<span class="fill"></span>'+ico('lock',14),icn)).join('')+'<div class="history"><div class="section">最近对话</div>'+(guestHistory.length?guestHistory.map((c,i)=>btn('guestThread:'+i,esc(c[0].q))).join(''):'<small class="quiet">暂无对话</small>')+'</div>'+btn('guide','演示指南','info')+btn('departments','<span class="sq">'+ico('user')+'</span><span class="fill"><b>未登录</b><small>选择演示身份</small></span>'+ico('right',14),'','profile row')+'</aside>'
+ return '<aside>'+brandPanel()+btn('new','新建对话','plus','new')+btn('home','小汇助手','star','active')+btn('tools','探索场景','layers')+btn('departments','岗位体验','users')+'<div class="history"><div class="section">最近对话</div>'+(guestHistory.length?guestHistory.map((c,i)=>btn('guestThread:'+i,esc(c[0].q))).join(''):'<small class="quiet">还没有对话</small>')+'</div>'+btn('guide','演示指南','info')+btn('departments','<span class="sq">'+ico('user')+'</span><span class="fill"><b>访客体验</b><small>选择演示身份</small></span>'+ico('right',14),'','profile row')+'</aside>'
 }
 function guestComposer(){
  let current=examples[guestTool]
- return '<div class="composer"><textarea maxlength="500" aria-label="给小汇发送消息" placeholder="'+(current?current[2]:'例如：12 月预测偏差主要来自哪家客户？')+'">'+esc(guestDraft)+'</textarea><div class="split tools"><div class="row">'+btn('tools','<span>'+(current?current[1]:'自动匹配')+'</span>'+ico('down',13),current?.[0]||'star','mode')+'</div><div class="row">'+btn('models','<span>'+(getModel(guestModel)?.[1]||'自动选模型')+'</span>'+ico('down',13),'layers','modelPick')+ic('send','send','发送','solid')+'</div></div></div>'
+ return '<div class="composer"><textarea maxlength="500" aria-label="给小汇发送消息" placeholder="'+(current?current[2]:'例如：客户要求 1 月 20 日交货，现在能答复吗？')+'">'+esc(guestDraft)+'</textarea><div class="split tools"><div class="row">'+btn('tools','<span>'+(current?current[1]:'自动匹配')+'</span>'+ico('down',13),current?.[0]||'star','mode')+'</div><div class="row">'+btn('models','<span>'+(getModel(guestModel)?.[1]||'自动选模型')+'</span>'+ico('down',13),'layers','modelPick')+ic('send','send','发送','solid')+'</div></div></div>'
 }
 function guestDraw(){
  document.body.classList.add('visitor');$('#views').innerHTML=''
@@ -920,16 +955,17 @@ function guestDraw(){
 }
 function visitorCmd(a){
  let [type,id]=a.split(':')
+ if(a==='experience'){guestTool=-1;guestChat=[];guestAsk('客户催交期，帮我看看 1 月 20 日能不能承诺？');return}
  if(type==='cycle'){let top=$('.scroll').scrollTop;casePage=1-casePage;guestDraw();$('.scroll').scrollTop=top;$('[data-a="cycle"]').focus({preventScroll:true});return}
  if(type==='tool'){guestTool=+id;casePage=guestTool>=4?1:0;guestDraft=examples[id]?.[2]||'';guestDraw();$('textarea').focus()}
  else if(type==='trial')guestAsk(examples[id][2])
  else if(type==='guestThread'){guestChat=guestHistory[id];guestDraft='';guestDraw()}
- else if(a==='send')guestAsk($('textarea').value)
+ else if(a==='sampleReply')guestAsk('帮我起草客户回复');else if(a==='send')guestAsk($('textarea').value)
  else if(a==='tools')picker('选择业务场景',rowChoice('tool:-1','star','自动匹配','按问题匹配示例',guestTool<0)+'<div id="pickList">'+examples.map((x,i)=>rowChoice('tool:'+i,x[0],x[1],x[2],guestTool===i)).join('')+'</div>','tools')
  else if(a==='models')picker('选择模型','<p>访客体验仅模拟模型分配。</p>'+rowChoice('model:auto','star','按业务自动选择','优先匹配当前任务',!guestModel)+models.map(m=>rowChoice('model:'+m[0],m[4],m[1],m[2],guestModel===m[0])).join(''),'models')
  else if(type==='model'){guestModel=getModel(id)?.[0]||'';guestDraw()}
  else if(a==='new'||a==='home'){guestChat=[];guestDraft='';guestTool=-1;casePage=0;guestModel='';guestDraw()}
- else if(a==='guide')pane('体验指南','<p>点击业务指标或问题，查看客户预测、历史偏差、交期与资金占用。「换一组」可查看其他案例。访客只看独立模拟数据，登录后查看演示工作台的实际进度。访客对话只保留到登录或刷新。</p><p>点击「登录演示」选择岗位，在销售部依次询问销售趋势、交期和周报，观察看板变化。通过左下角身份菜单切换岗位或退出。</p><p>身份、模型、业务数据均为模拟。请勿输入真实敏感信息。</p>'+btn('departments','选择演示身份','user','solid'))
+ else if(a==='guide')pane('体验指南','<p>点「客户催交期，帮我看看怎么回」，再点「帮我起草客户回复」。「换一组」可查看其他案例。访客只看独立模拟数据，登录后查看演示工作台的实际进度。访客对话只保留到登录或刷新。</p><p>点击「登录演示」选择岗位，在销售部依次询问销售趋势、交期和周报，观察看板变化。通过左下角身份菜单切换岗位或退出。</p><p>身份、模型、业务数据均为模拟。请勿输入真实敏感信息。</p>'+btn('departments','选择演示身份','user','solid'))
  else if(a==='unlock')pane('登录后进入企业空间','<p>请选择一个演示身份，查看该岗位可用的专家、任务和资料。</p>'+btn('departments','登录演示','user','solid'))
 }
 function identities(q=''){
@@ -960,6 +996,7 @@ function memberBar(){return '<nav class="views"><div class="row"><span class="de
 
 function classify(m){
  if(!m||!m.level||m.kind==='route'||m.kind==='clarify')return ''
+ if(m.kind==='client')return m.stage===st&&m.seq===db.seq&&m.rev===db.qty?'document':'delivery'
  if(m.snapshot)return 'case'
  if(/简报|总结|摘要|周报/.test(m.q)&&/草稿未发送/.test(m.a))return 'document'
  if(space())return /权限|哪些数据/.test(m.q)?'':'metric'
@@ -978,7 +1015,7 @@ function focusBoard(){
  if(kind==='case')return casePanel(m)
  let title=({trend:'销售趋势',delivery:'交付进度',document:'文档预览',inventory:'库存概览',metric:r===6?'经营概览':'指标分析'})[kind]
  let h='<div class="split boardTitle"><h2>'+title+'</h2>'+btn('overview','岗位看板','home','link')+'</div>'
- if(kind==='document')return h+'<div class="card paperPreview"><div class="row blue">'+ico('file')+'<b>'+(m.q.includes('周报')?'工作周报':'业务简报')+'</b></div><div class="docText">'+esc(m.a)+'</div><small>对话快照 · '+esc(m.when)+'</small></div>'+btn('exportDoc','下载草稿','file','border')
+ if(kind==='document')return h+'<div class="card paperPreview"><div class="row blue">'+ico('file')+'<b>'+(m.kind==='client'?'客户回复':m.q.includes('周报')?'工作周报':'业务简报')+'</b></div><div class="docText">'+esc(m.a)+'</div><small>对话快照 · '+esc(m.when)+'</small></div>'+btn('exportDoc','下载草稿','file','border')
  if(kind==='trend')return h+'<div class="card"><div class="split"><h3>商品 A · 华东区</h3>'+btn('period',(monthly?'近 6 个月':'近 6 周')+ico('down',13),'','link')+'</div><div class="num">'+(monthly?'1,000':'285')+'<small> 件</small></div><div class="legend"><span><i></i>销售量</span><span><i class="dashed"></i>去年同期</span></div>'+chart()+'</div><div class="card"><h3>本次分析</h3><p>'+esc(m.a)+'</p></div>'
  if(kind==='delivery')return h+'<div class="card"><small>'+num()+' · 最新状态</small><h3 class="space">商品 A · '+labels[st]+'</h3><p>'+(st===4?esc(db.delivery):st===0?'尚未提交，交期待评估。':'等待'+names[owners[st]]+'处理，交期暂未确认。')+'</p>'+timeline()+btn('detail','查看任务详情','tasks','border space')+'</div>'
  if(kind==='inventory')return h+'<div class="card"><h3>物流外箱 · 可用库存</h3><div class="num">360<small> 件</small></div><p>另有 180 件在途，暂不计入可用库存。</p>'+btn('evidence','查看依据','book','link')+'</div>'
@@ -995,7 +1032,7 @@ function panelButton(){
 }
 function exportDoc(){
  let [kind,m]=activePanel();if(kind!=='document')return
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([m.a],{type:'text/plain;charset=utf-8'}));a.download='工作简报-演示草稿.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([m.kind==='client'?m.a.split('\n\n草稿未发送')[0]:m.a],{type:'text/plain;charset=utf-8'}));a.download=m.kind==='client'?'客户回复-演示草稿.txt':'工作简报-演示草稿.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 window.addEventListener('pageshow',e=>{if(e.persisted)signOut()})
 
