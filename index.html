@@ -322,7 +322,7 @@ input,select,textarea,.custom .maprow select,.catalog input,.picker input{font-s
 .inbox .idea{display:flex;width:100%;gap:13px;align-items:center;text-align:left;background:transparent;border-radius:10px;padding:10px 6px;color:#274253;line-height:1.55;font-size:15px}.inbox .idea:hover{background:#e9f4f2}.idea .sq{height:32px;width:32px;flex-shrink:0}.idea>svg{color:#738b93}.focus8 p{line-height:1.75;margin:6px 0 15px}.focus8 .act{flex-wrap:wrap}
 body.folded .start.content{max-width:874px;padding-top:clamp(32px,10vh,108px)}
 @media(max-width:780px){.visitor .guestStart.content,body.folded .start.content{padding-top:26px}.leadbox .task,.focus8{padding:14px}.leadbox .task b,.inbox .idea{font-size:14px}.leadbox .task small{font-size:12px}.inbox{margin:18px 0 6px}.inbox .idea{padding:9px 2px;gap:9px}.leadbox{margin-top:16px}}
-</style>
+.repLinks{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.repLinks button{font-size:12px;padding:7px 9px}.answer .ledger td,.answer .ledger th{font-size:13px;padding:9px 3px}.answer .ledger{margin-top:12px}</style>
 <body><div id="views"></div><div id="app"></div><dialog id="modal"></dialog><input type="file" accept=".xlsx,.csv,.txt" hidden id="upload"><script>
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#modal')
 const paths={
@@ -447,7 +447,7 @@ function focusLine(){
  let body=idle?'收到新请求后，这里会显示需要你处理的事。':r===0?(st===0?'华东区 1 月预测 '+N(db.qty)+' 件。'+discrepancy():st===4?db.delivery:'交期还没确认。可以先给客户一份进度回复。'):r===1?(st===3?db.feedback:st===4?db.delivery:'需求 '+N(db.qty)+' 件，'+(extra>0?'比现有计划多 '+N(extra)+' 件。':'现有计划可覆盖。')):st===2?'外箱有一笔 80 件的到货时间变了，请核对。':'供应信息已反馈。'
  let link=idle?'rights':st===4?(r?'detail':'replyClient'):own?'review':'detail'
  let label=idle?'查看权限':st===4?(r?'查看结论':'起草客户回复'):own?['核对预测','评估影响','核对供应','确认交期'][st]:'查看进度'
- return '<div class="inbox"><div class="split"><b>小汇提醒</b>'+btn('tasks','查看全部','right','link')+'</div><div class="focus8"><b>'+esc(title)+'</b><p>'+esc(body)+'</p><div class="act">'+btn(link,label,'','solid')+(r===1&&st===1?btn('skip','无需采购协同','','border'):r===0&&st===0?btn('biz:0','查看客户明细','','border'):r===0&&st<4?btn('replyClient','起草客户回复','','border'):r===2&&st===2?btn('biz:7','查看到货记录','','border'):'')+'</div></div></div>'
+ return '<div class="inbox"><div class="split"><b>小汇提醒</b>'+btn('tasks','查看全部','right','link')+'</div><div class="focus8"><b>'+esc(title)+'</b><p>'+esc(body)+'</p><div class="act">'+btn(link,label,'','solid')+(r===1&&st===1?btn('skip','无需采购协同','','border'):r===0&&st===0?btn('biz:0','查看客户明细','','border')+btn('repCheck','销售预测复核','','border'):r===0&&st<4?btn('replyClient','起草客户回复','','border'):r===2&&st===2?btn('biz:7','查看到货记录','','border'):'')+'</div></div></div>'
 }
 function welcome(){return '<div class="start content">'+greet(info(mode)?esc(info(mode)[2]):space()?'今天想先处理什么？':['需要我核对预测，还是帮你回复客户？','我可以帮你查计划差额，跟进交期。','我可以帮你核对在途记录和到货变化。'][r])+composer()+chips()+(!news?focusLine():'')+note+'</div>'}
 
@@ -458,12 +458,14 @@ if(latest&&m.kind==='route')cta=btn('reroute','用自动匹配处理','','border
 if(latest&&m.kind==='review'&&live)cta=ticket()
 if(latest&&m.kind==='task'&&live)cta='<div class="act">'+btn('detail','查看任务','tasks','border')+(own&&st!==4?btn('review','处理这笔任务','','solid'):'')+'</div>'
 if(m.snapshot){cta='<details class="rows"><summary>查看模拟台账</summary>'+dataGrid(m.snapshot)+'</details>'+(latest&&live&&own&&st<4?btn('review',['核对预测','评估需求','核对供应','确认交期'][st],'','solid space'):latest&&live&&r===0?btn('replyClient','起草客户回复','file','border space'):'')}
+if(m.kind==='case8'&&[0,6].includes(r))cta=dataGrid(m.snapshot)+repButtons()+(latest&&live&&r===0&&st===0?btn('review','核对本次预测','','solid space'):'')
+if(latest&&[0,6].includes(r)&&['case1','case5'].includes(m.kind))cta+=btn('repCheck','按销售复核','chart','border space')
 if(latest&&r===0&&m.kind==='case0'&&live&&m.q===examples[0][2])cta+=btn('prioritize','先联系谁？','users','border space')
 if(latest&&r===0&&m.kind==='task'&&live&&!/草稿未发送/.test(m.a))cta+=btn('replyClient','帮我回复客户','file','border space')
 if(latest&&m.kind==='client'&&!live)cta='<small>进度已变化，这份草稿已过期。</small>'+btn('replyClient','重新起草','','link')
 if(latest&&m.kind==='draft')cta=btn('edit','查看当前预测','file','border space')
 if(latest&&['review','clarify','task'].includes(m.kind)&&!live)cta='<small>这条记录为历史快照。</small>'+btn('detail','查看最新任务','','link')
-return '<div class="bubble">'+esc(m.q)+'</div><div class="answer"><div class="row blue">'+ico('star')+'<b>'+esc(m.name==='智'+'协 AI'?'小汇':m.name||'小汇')+'</b>'+(m.model?'<span class="modelStamp">'+esc(m.model)+(m.level?' · '+esc(m.level)+' · 模拟':'')+'</span>':'')+'<small>'+esc(m.when||'')+'</small></div><details '+(m.level==='深入'?'open':'')+'><summary>'+esc(m.title||'处理记录')+' · 查看步骤</summary>'+(m.trace||[]).map(t=>'<div class="trace">'+ico('check',14)+esc(t)+'</div>').join('')+'</details><p>'+esc(m.level==='快速'?m.a.split('\n来源：')[0]:m.a)+'</p>'+(m.level&&m.level!=='快速'&&m.source&&!m.a.includes('来源：')&&!m.a.includes('依据：')?'<small class="sourceLine">依据 · '+esc(m.source)+'</small>':'')+cta+'</div>'
+return '<div class="bubble">'+esc(m.q)+'</div><div class="answer"><div class="row blue">'+ico('star')+'<b>'+esc(m.name==='智'+'协 AI'?'小汇':m.name||'小汇')+'</b>'+(m.model?'<span class="modelStamp">'+esc(m.model)+(m.level?' · '+esc(m.level)+' · 模拟':'')+'</span>':'')+'<small>'+esc(m.when||'')+'</small></div><details '+(m.level==='深入'&&m.kind!=='case8'?'open':'')+'><summary>'+esc(m.title||'处理记录')+' · 查看步骤</summary>'+(m.trace||[]).map(t=>'<div class="trace">'+ico('check',14)+esc(t)+'</div>').join('')+'</details><p>'+esc(m.level==='快速'?m.a.split('\n来源：')[0]:m.a)+'</p>'+(m.level&&m.level!=='快速'&&m.source&&!m.a.includes('来源：')&&!m.a.includes('依据：')?'<small class="sourceLine">依据 · '+esc(m.source)+'</small>':'')+cta+'</div>'
 }).join('')+'</div>'}
 function render(end=false){
  if(!signed)return guestDraw();sync();save();$('#views').innerHTML=memberBar()
@@ -779,7 +781,9 @@ function localAsk(q){
 
 
 function extra(a){
- if(a.startsWith('biz:')){let i=+a.slice(4);mode='auto';runCase(i,examples[i][2]);return true}
+ if(a==='repCheck'){mode='auto';runCase(8,repQuery);return true}
+ if(a.startsWith('rep:')){repDetail(+a.split(':')[1]);return true}
+ if(a.startsWith('biz:')){let i=+a.slice(4);mode='auto';runCase(i,i===8?repQuery:examples[i][2]);return true}
 
 
  if(a==='models'){showModels();return true}
@@ -830,7 +834,35 @@ const consignments=[['WL-701','物流外箱',100,'1/06 如期'],['WL-702','物�
 const total=(rows,i)=>rows.reduce((s,x)=>s+x[i],0)
 const fmt=x=>typeof x==='number'?N(x):x
 const result=(title,src,headers,rows,summary,next)=>({title,src,headers,rows,summary,next})
+const repQuery='各销售的历史预测准确率如何？'
+const repIntent=q=>/销售.*(准不准|靠谱|可信|准确|可靠|高估|报高)|谁.*(报高|预测.*准|靠谱)|预测(准确率|可信度|可靠性)|销售预测复核|计划靠谱/.test(q)
+const repData=[
+ ['销售甲',[[300,290],[360,370],[360,320],[380,370],[410,385],[530,460]]],
+ ['销售乙',[[380,360],[400,420],[440,410],[520,550],[270,250],[340,310]]],
+ ['销售丙',[[200,200],[230,230]]]
+]
+function repMetrics([name,history]){
+ const rows=history.map(([f,v],i)=>[(13-history.length+i)+' 月',f,v,f-v])
+ const actual=total(rows,2),error=rows.reduce((acc,x)=>acc+Math.abs(x[3]),0)
+ let streak=0
+ for(let i=rows.length-1;i>=0&&rows[i][3]>0;i--)streak++
+ const accuracy=rows.length<3?'样本不足':actual?(Math.max(0,1-error/actual)*100).toFixed(1)+'%':'暂无销量'
+ return {name,rows,actual,error,streak,accuracy}
+}
+function repReport(){
+ const data=repData.map(repMetrics),a=data[0]
+ return result('销售预测复核','华东区 · 7–12 月 · 演示样本',['销售','准确率','有效月份','连续高估'],data.map(x=>[x.name,x.accuracy,x.rows.length+' 期',x.streak+' 期']),
+ '建议先复核'+a.name+'的计划。近半年准确率为 '+a.accuracy+'，最近连续 '+a.streak+' 个月高估，12 月多报了 '+N(a.rows.at(-1)[3])+' 件。销售丙只有 2 个月记录，样本不足。','请先核实东岭猪场的书面确认量。历史偏差用于复核，不自动下调预测或评价个人。')
+}
+function repDetail(i){
+ if(![0,6].includes(r)||!repData[i])return
+ const x=repMetrics(repData[i])
+ pane(x.name+' · 月度明细',dataGrid(result('预测与实际','单位：件 · 偏差 = 预测 − 实际',['月份','预测','实际','偏差'],x.rows))+
+ '<p>绝对误差合计 '+N(x.error)+' 件，实际销量合计 '+N(x.actual)+' 件。历史预测准确率：'+x.accuracy+'。</p><p>准确率 = 1 − 各月绝对误差之和 ÷ 实际总销量，最低为 0%。不足 3 个月标记为样本不足，实际总量为零时不计算。连续高估从 12 月向前统计。</p><small>模拟口径 · 销售甲、乙、丙 12 月分别对应东岭、江湾、海岚。</small>')
+}
+function repButtons(){return '<div class="repLinks">'+repData.map(([n],i)=>btn('rep:'+i,n+'明细','','border')).join('')+'</div>'}
 function dossier(i,live=false){
+ if(i===8)return repReport()
  const qty=live?db.qty:1200
  const current=live?st:0
  if(i===0){
@@ -872,7 +904,7 @@ function guestAsk(raw){
  if((guestChat.at(-1)?.idx===2||guestChat.at(-1)?.sample)&&/^(帮我)?(起草|写|生成)?(一份|一段)?(客户回复|回复客户|怎么回)[？?。]?$/.test(q)){
  guestChat.push({idx:-1,q,a:'您好，您希望 1 月 20 日交货的要求已收到。我们还在核实可交付时间，确认后会第一时间回复您。\n\n草稿未发送 · 生产尚未确认交期，暂不承诺日期。',sample:true});guestDraft='';guestDraw();return}
  let idx=examples.findIndex(x=>x[2]===q)
- let lock=idx<0&&/我的|我司|本公司|我们公司|真实|内部|底价|采购价|成本|薪资|工资|客户名单|权限|提交|上传|修改|查询采购库存|原材料|明细表/.test(q)
+ let lock=repIntent(q)||idx<0&&/我的|我司|本公司|我们公司|真实|内部|底价|采购价|成本|薪资|工资|客户名单|权限|提交|上传|修改|查询采购库存|原材料|明细表/.test(q)
  if(!lock&&idx<0){
  if(/账龄|库龄|周转|占用|资金/.test(q))idx=3
  else if(/在途|外箱|到货/.test(q))idx=7
@@ -890,13 +922,14 @@ function guestAsk(raw){
  guestChat.push({q,a,idx,lock,model:idx<0?'':(getModel(guestModel)||models[[2,2,0,2,2,2,0,0][idx]])[1]})
  guestDraft='';guestDraw()
 }
-const roleCases=[[0,1,4,5,2,6],[2,6],[7,6],[],[],[4],[3,5,4]]
+const roleCases=[[0,1,4,5,2,6,8],[2,6],[7,6],[],[],[4],[3,5,4,8]]
 function jobCases(){
  let ids=roleCases[r]||[]
  if(!ids.length)return ''
- return '<div class="blockhead split"><b>业务数据</b><small>模拟台账</small></div><div class="jobCases">'+ids.map(i=>btn('biz:'+i,dossier(i,true).title,examples[i][0],'border')).join('')+'</div>'
+ return '<div class="blockhead split"><b>业务数据</b><small>模拟台账</small></div><div class="jobCases">'+ids.map(i=>btn('biz:'+i,dossier(i,true).title,i===8?'chart':examples[i][0],'border')).join('')+'</div>'
 }
 function caseId(q){
+ if(repIntent(q))return 8
  let n=examples.findIndex(x=>x[2]===q)
  if(n>=0)return n
  if(/外箱|到货记录|WL-70/i.test(q))return 7
@@ -925,6 +958,7 @@ function runCase(i,q){
 function casePanel(m){
  let i=+m.kind.slice(4),d=m.snapshot
  if(!d||!roleCases[r]?.includes(i))return board()
+ if(i===8)return '<div class="split boardTitle"><h2>复核依据</h2>'+btn('overview','岗位看板','home','link')+'</div><div class="card"><h3>12 月高估来自哪里？</h3><p>销售甲 · 东岭猪场多报 70 件<br>销售乙 · 江湾猪场多报 30 件<br>销售丙 · 海岚经销与实际一致</p>'+btn('biz:1','查看客户拆分','right','link')+'</div><div class="card"><h3>为什么看连续偏差？</h3><p>单月变动可能来自客户临时改量。先核对连续报高的记录，再决定是否调整。</p><small>演示规则 · 少于 3 个月不计算准确率</small></div>'
  let next=nextCase[i],links=roleCases[r].includes(next)?btn('biz:'+next,dossier(next,true).title,'right','link'):''
  return '<div class="split boardTitle"><h2>业务明细</h2>'+btn('overview','岗位看板','home','link')+'</div>'+dataGrid(d)+'<div class="card"><h3>小汇提醒</h3><p>'+esc(d.next)+'</p>'+links+((i===2||i===0)&&!locked()?btn('detail','查看当前任务','tasks','link'):'')+'</div>'
 }
